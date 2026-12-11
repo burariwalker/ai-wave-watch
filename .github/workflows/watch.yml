@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "*/30 * * * *"   # 30分おき（GitHub側の混雑で数分遅れることがあります）
   workflow_dispatch:          # 画面の「Run workflow」ボタンで手動実行もできる
+  push:                       # 仕組みのファイルを直したときも1回動かす
+    branches: [main]
+    paths: [monitor.py, config.json, .github/workflows/watch.yml]
 permissions:
   contents: write
 jobs:
@@ -28,4 +31,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add docs state.json
           git diff --cached --quiet || git commit -m "update dashboard"
+          git pull --rebase -q || true
           git push
