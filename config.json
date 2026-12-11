@@ -1,0 +1,214 @@
+{
+  "_説明": "見張る対象の設定。増やしたいときはここに足すだけ。measured.enabled を true にすると性能の実測（MarginLab）も6時間おきに読みに行く（MarginLabの利用条件を確認してから）。",
+  "products": [
+    {
+      "key": "claude_code",
+      "name": "Claude Code",
+      "feed": "https://status.claude.com/history.rss",
+      "feed_filter": "",
+      "feed_exclude": "purchase|credit|billing|ios app|android app|mobile app",
+      "status_page": "https://status.claude.com/",
+      "buzz_terms": [
+        "claude"
+      ],
+      "x_terms": [
+        "claude",
+        "claude code",
+        "クロード"
+      ],
+      "measured": {
+        "enabled": false,
+        "url": "https://marginlab.ai/trackers/claude-code/"
+      },
+      "links": {
+        "性能の実測（MarginLab・Claude Code）": "https://marginlab.ai/trackers/claude-code/",
+        "利用者の声（AI Nerf Tracker）": "https://ai-nerfs.com/"
+      }
+    },
+    {
+      "key": "codex",
+      "name": "Codex",
+      "feed": "https://status.openai.com/feed.rss",
+      "feed_filter": "codex",
+      "feed_exclude": "",
+      "status_page": "https://status.openai.com/",
+      "buzz_terms": [
+        "codex"
+      ],
+      "x_terms": [
+        "codex"
+      ],
+      "measured": {
+        "enabled": false,
+        "url": "https://marginlab.ai/trackers/codex"
+      },
+      "links": {
+        "性能の実測（MarginLab・Codex）": "https://marginlab.ai/trackers/codex",
+        "利用者の声（AI Nerf Tracker）": "https://ai-nerfs.com/"
+      }
+    },
+    {
+      "key": "gemini",
+      "name": "Gemini",
+      "feed": "https://status.cloud.google.com/en/feed.atom",
+      "feed_filter": "gemini|vertex ai",
+      "feed_exclude": "",
+      "status_page": "https://aistudio.google.com/status",
+      "buzz_terms": [
+        "gemini"
+      ],
+      "x_terms": [
+        "gemini",
+        "antigravity",
+        "ジェミニ"
+      ],
+      "measured": {
+        "enabled": false,
+        "url": "https://marginlab.ai/trackers/antigravity"
+      },
+      "links": {
+        "性能の実測（MarginLab・Antigravity/Gemini）": "https://marginlab.ai/trackers/antigravity",
+        "利用者の声（AI Nerf Tracker）": "https://ai-nerfs.com/",
+        "多モデルの劣化計測（AI Stupid Level）": "https://aistupidlevel.info/ai-degradation-tracker"
+      }
+    }
+  ],
+  "buzz_words": [
+    "nerfed",
+    "degraded",
+    "dumber",
+    "worse"
+  ],
+  "buzz_alert_ratio": 2.0,
+  "buzz_alert_min_count": 5,
+  "incident_recent_hours": 48,
+  "measured_interval_hours": 6,
+  "_役割の説明": "roles は司令塔AIの役割ごとの担当。assigned＝今の担当（orchestrator-kit の記録どおり）、suggested＝提案の担当、fit＝各AIの向き不向き（◎向いている／○使える／△不向き寄り、提案）、backups＝調子が悪いときの交代候補（上から順）。must_differ_from に書いた役割と同じAIにはしない。担当を変えたら assigned を書き換えるだけでよい。",
+  "roles": [
+    {
+      "name": "司令塔",
+      "job": "仕事を受けて各役に振り分ける",
+      "assigned": "codex",
+      "suggested": "codex",
+      "fit": {
+        "codex": "◎",
+        "claude_code": "○",
+        "gemini": "○"
+      },
+      "backups": [
+        "claude_code",
+        "gemini"
+      ]
+    },
+    {
+      "name": "実装",
+      "job": "スクリプトや仕組みを作る",
+      "assigned": "codex",
+      "suggested": "claude_code",
+      "fit": {
+        "claude_code": "◎",
+        "codex": "◎",
+        "gemini": "○"
+      },
+      "backups": [
+        "codex",
+        "claude_code",
+        "gemini"
+      ]
+    },
+    {
+      "name": "点検",
+      "job": "成果物を合格／要修正で採点する",
+      "assigned": "claude_code",
+      "suggested": "gemini",
+      "fit": {
+        "gemini": "◎",
+        "claude_code": "◎",
+        "codex": "○"
+      },
+      "backups": [
+        "gemini",
+        "claude_code",
+        "codex"
+      ],
+      "must_differ_from": "実装"
+    },
+    {
+      "name": "調べもの",
+      "job": "調べて出典つきで50_知見に残す",
+      "assigned": "codex",
+      "suggested": "gemini",
+      "fit": {
+        "gemini": "◎",
+        "codex": "○",
+        "claude_code": "○"
+      },
+      "backups": [
+        "gemini",
+        "codex",
+        "claude_code"
+      ]
+    },
+    {
+      "name": "記録係",
+      "job": "日報・週次・月次の要約",
+      "assigned": "codex",
+      "suggested": "codex",
+      "fit": {
+        "codex": "◎",
+        "gemini": "○",
+        "claude_code": "○"
+      },
+      "backups": [
+        "gemini",
+        "claude_code"
+      ]
+    },
+    {
+      "name": "ブラウザ",
+      "job": "Webページを開いて読む・操作する",
+      "assigned": "codex",
+      "suggested": "codex",
+      "fit": {
+        "codex": "◎",
+        "claude_code": "○",
+        "gemini": "△"
+      },
+      "backups": [
+        "claude_code",
+        "gemini"
+      ]
+    },
+    {
+      "name": "見守り",
+      "job": "期限や見守りリストの変化を知らせる",
+      "assigned": "codex",
+      "suggested": "codex",
+      "fit": {
+        "codex": "◎",
+        "gemini": "◎",
+        "claude_code": "○"
+      },
+      "backups": [
+        "gemini",
+        "claude_code"
+      ]
+    }
+  ],
+  "x": {
+    "_説明": "X（旧Twitter）の投稿数。GitHubのSecretsに X_BEARER_TOKEN を登録したときだけ動く。1回の問い合わせが約0.005ドルの有料APIなので、interval_hours 時間に1回だけ数える（初期値24＝1日1回。3製品で1日3回）。",
+    "interval_hours": 24,
+    "alert_min_count": 20,
+    "words": [
+      "nerfed",
+      "degraded",
+      "dumber",
+      "worse",
+      "劣化",
+      "弱体化",
+      "ポンコツ",
+      "アホになった",
+      "性能落ちた"
+    ]
+  }
+}
