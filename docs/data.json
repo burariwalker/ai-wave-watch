@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T20:45:38.783756+00:00",
+ "updated": "2026-12-12T10:57:02.615797+00:00",
  "products": {
   "claude_code": {
    "name": "Claude Code",
@@ -24,10 +24,10 @@
    },
    "buzz": {
     "ok": true,
-    "day": 31,
-    "avg": 18.0,
-    "ratio": 1.72,
-    "level": "normal"
+    "day": 40,
+    "avg": 17.9,
+    "ratio": 2.24,
+    "level": "high"
    },
    "measured": {
     "enabled": false
@@ -35,7 +35,7 @@
    "x": {
     "enabled": false
    },
-   "overall": "green"
+   "overall": "yellow"
   },
   "codex": {
    "name": "Codex",
@@ -54,21 +54,14 @@
       "link": "https://status.openai.com//incidents/01M9HNXJMJS7GX6CTBV93TCCWH",
       "date": "12/11 15:27",
       "state": "resolved"
-     },
-     {
-      "id": "https://status.openai.com//incidents/01M9FMQASSJSZ0Q3SJ4NW2ZMPN",
-      "title": "Elevated errors with ChatGPT web and Codex Web",
-      "link": "https://status.openai.com//incidents/01M9FMQASSJSZ0Q3SJ4NW2ZMPN",
-      "date": "12/10 19:40",
-      "state": "resolved"
      }
     ],
     "week_count": 4
    },
    "buzz": {
     "ok": true,
-    "day": 47,
-    "avg": 30.7,
+    "day": 51,
+    "avg": 33.3,
     "ratio": 1.53,
     "level": "normal"
    },
@@ -96,10 +89,10 @@
    },
    "buzz": {
     "ok": true,
-    "day": 9,
-    "avg": 3.9,
-    "ratio": 2.33,
-    "level": "high"
+    "day": 8,
+    "avg": 4.3,
+    "ratio": 1.87,
+    "level": "normal"
    },
    "measured": {
     "enabled": false
@@ -107,7 +100,7 @@
    "x": {
     "enabled": false
    },
-   "overall": "yellow"
+   "overall": "green"
   }
  },
  "roles": [
@@ -147,11 +140,11 @@
    "assigned": "claude_code",
    "assigned_name": "Claude Code",
    "fit": "◎",
-   "light": "green",
-   "verdict": "ok",
-   "why": "平常",
-   "backup": null,
-   "backup_name": null,
+   "light": "yellow",
+   "verdict": "watch",
+   "why": "不満の声が急増",
+   "backup": "gemini",
+   "backup_name": "Gemini",
    "suggested": "gemini",
    "suggested_name": "Gemini",
    "suggested_fit": "◎"
