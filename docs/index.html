@@ -15,7 +15,7 @@ p{font-size:14px;margin:6px 0} .links{font-size:12px} small{color:#888}
 .roles th{color:#555;font-weight:600;font-size:12px} .v{font-weight:700} .sub{color:#888;font-size:12px} .note{font-size:12px;color:#666;margin-top:12px}
 </style></head><body>
 <h1>生成AIの波 見張り番</h1>
-<div class="upd">最終更新 2026-12-13 11:44（日本時間）</div>
+<div class="upd">最終更新 2026-12-14 02:22（日本時間）</div>
 <section class="roles"><h2>役割ごとの担当AIと調子</h2><table><tr><th>役割</th><th>担当（向き）</th><th>担当の調子</th><th>判定</th><th>交代するなら</th></tr><tr><td><b>司令塔</b><br><span class=sub>仕事を受けて各役に振り分ける</span></td><td>Codex ◎</td><td><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td class="v" style="color:#2e9e5b">適任</td><td>—</td></tr><tr><td><b>実装</b><br><span class=sub>スクリプトや仕組みを作る</span></td><td>Codex ◎<br><span class="sub">提案：Claude Code ◎</span></td><td><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td class="v" style="color:#2e9e5b">適任</td><td>—</td></tr><tr><td><b>点検</b><br><span class=sub>成果物を合格／要修正で採点する</span></td><td>Claude Code ◎<br><span class="sub">提案：Gemini ◎</span></td><td><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td class="v" style="color:#2e9e5b">適任</td><td>—</td></tr><tr><td><b>調べもの</b><br><span class=sub>調べて出典つきで50_知見に残す</span></td><td>Codex ○<br><span class="sub">提案：Gemini ◎</span></td><td><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td class="v" style="color:#2e9e5b">適任</td><td>—</td></tr><tr><td><b>記録係</b><br><span class=sub>日報・週次・月次の要約</span></td><td>Codex ◎</td><td><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td class="v" style="color:#2e9e5b">適任</td><td>—</td></tr><tr><td><b>ブラウザ</b><br><span class=sub>Webページを開いて読む・操作する</span></td><td>Codex ◎</td><td><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td class="v" style="color:#2e9e5b">適任</td><td>—</td></tr><tr><td><b>見守り</b><br><span class=sub>期限や見守りリストの変化を知らせる</span></td><td>Codex ◎</td><td><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td class="v" style="color:#2e9e5b">適任</td><td>—</td></tr></table><p class=sub>向き：◎向いている ○使える △不向き寄り（提案）。担当は config.json の roles で変えられます。</p></section>
 <div class="grid">
 <section class="card">
@@ -26,8 +26,8 @@ p{font-size:14px;margin:6px 0} .links{font-size:12px} small{color:#888}
   
   <p>直近7日の公式障害件数：<b>2</b> 件</p>
   <h3>「劣化した」系の声（Hacker News）</h3>
-  <p>24時間 <b>27</b> 件 ／ ふだん1日 19.3 件 → <b>1.4倍</b></p>
-  <div class="spark" title="ふだん比の推移（右が最新）"><svg viewBox="0 0 100 36" preserveAspectRatio="none"><line x1="0" y1="24.7" x2="100" y2="24.7" stroke="#ccc" stroke-dasharray="2"/><polyline fill="none" stroke="#3a6fd8" stroke-width="1.5" points="0.0,13.8 25.0,16.5 50.0,10.6 75.0,21.5 100.0,20.1"/></svg></div>
+  <p>24時間 <b>20</b> 件 ／ ふだん1日 19.1 件 → <b>1.04倍</b></p>
+  <div class="spark" title="ふだん比の推移（右が最新）"><svg viewBox="0 0 100 36" preserveAspectRatio="none"><line x1="0" y1="24.7" x2="100" y2="24.7" stroke="#ccc" stroke-dasharray="2"/><polyline fill="none" stroke="#3a6fd8" stroke-width="1.5" points="0.0,13.8 20.0,16.5 40.0,10.6 60.0,21.5 80.0,20.1 100.0,24.2"/></svg></div>
   
   <p class="links"><a href="https://status.claude.com/">公式ステータス</a> ・ <a href="https://marginlab.ai/trackers/claude-code/">性能の実測（MarginLab・Claude Code）</a> ・ <a href="https://ai-nerfs.com/">利用者の声（AI Nerf Tracker）</a></p>
 </section>
@@ -35,12 +35,12 @@ p{font-size:14px;margin:6px 0} .links{font-size:12px} small{color:#888}
   <h2><span class="dot" style="background:#2e9e5b"></span>Codex
       <span class="lbl" style="color:#2e9e5b">平常</span></h2>
   <h3>公式の障害（進行中）</h3><ul><li>なし</li></ul>
-  <h3>直近の解決済み</h3><ul><li><a href="https://status.openai.com//incidents/01M9HNXJMJS7GX6CTBV93TCCWH">Elevated errors with Codex and ChatGPT conversations</a> <small>12/11 15:27 解決済み</small></li></ul>
+  
   
   <p>直近7日の公式障害件数：<b>4</b> 件</p>
   <h3>「劣化した」系の声（Hacker News）</h3>
-  <p>24時間 <b>34</b> 件 ／ ふだん1日 25.1 件 → <b>1.35倍</b></p>
-  <div class="spark" title="ふだん比の推移（右が最新）"><svg viewBox="0 0 100 36" preserveAspectRatio="none"><line x1="0" y1="24.7" x2="100" y2="24.7" stroke="#ccc" stroke-dasharray="2"/><polyline fill="none" stroke="#3a6fd8" stroke-width="1.5" points="0.0,24.9 25.0,18.7 50.0,18.7 75.0,24.8 100.0,20.7"/></svg></div>
+  <p>24時間 <b>35</b> 件 ／ ふだん1日 31.3 件 → <b>1.12倍</b></p>
+  <div class="spark" title="ふだん比の推移（右が最新）"><svg viewBox="0 0 100 36" preserveAspectRatio="none"><line x1="0" y1="24.7" x2="100" y2="24.7" stroke="#ccc" stroke-dasharray="2"/><polyline fill="none" stroke="#3a6fd8" stroke-width="1.5" points="0.0,24.9 20.0,18.7 40.0,18.7 60.0,24.8 80.0,20.7 100.0,23.3"/></svg></div>
   
   <p class="links"><a href="https://status.openai.com/">公式ステータス</a> ・ <a href="https://marginlab.ai/trackers/codex">性能の実測（MarginLab・Codex）</a> ・ <a href="https://ai-nerfs.com/">利用者の声（AI Nerf Tracker）</a></p>
 </section>
@@ -52,8 +52,8 @@ p{font-size:14px;margin:6px 0} .links{font-size:12px} small{color:#888}
   
   <p>直近7日の公式障害件数：<b>0</b> 件</p>
   <h3>「劣化した」系の声（Hacker News）</h3>
-  <p>24時間 <b>3</b> 件 ／ ふだん1日 3.9 件 → <b>0.78倍</b></p>
-  <div class="spark" title="ふだん比の推移（右が最新）"><svg viewBox="0 0 100 36" preserveAspectRatio="none"><line x1="0" y1="24.7" x2="100" y2="24.7" stroke="#ccc" stroke-dasharray="2"/><polyline fill="none" stroke="#3a6fd8" stroke-width="1.5" points="0.0,11.9 25.0,9.6 50.0,14.8 75.0,29.9 100.0,27.2"/></svg></div>
+  <p>24時間 <b>5</b> 件 ／ ふだん1日 4.4 件 → <b>1.13倍</b></p>
+  <div class="spark" title="ふだん比の推移（右が最新）"><svg viewBox="0 0 100 36" preserveAspectRatio="none"><line x1="0" y1="24.7" x2="100" y2="24.7" stroke="#ccc" stroke-dasharray="2"/><polyline fill="none" stroke="#3a6fd8" stroke-width="1.5" points="0.0,11.9 20.0,9.6 40.0,14.8 60.0,29.9 80.0,27.2 100.0,23.2"/></svg></div>
   
   <p class="links"><a href="https://aistudio.google.com/status">公式ステータス</a> ・ <a href="https://marginlab.ai/trackers/antigravity">性能の実測（MarginLab・Antigravity/Gemini）</a> ・ <a href="https://ai-nerfs.com/">利用者の声（AI Nerf Tracker）</a> ・ <a href="https://aistupidlevel.info/ai-degradation-tracker">多モデルの劣化計測（AI Stupid Level）</a></p>
 </section></div>

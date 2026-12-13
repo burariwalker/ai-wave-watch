@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T02:44:35.752421+00:00",
+ "updated": "2026-12-13T17:22:38.419721+00:00",
  "products": {
   "claude_code": {
    "name": "Claude Code",
@@ -16,9 +16,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 27,
-    "avg": 19.3,
-    "ratio": 1.4,
+    "day": 20,
+    "avg": 19.1,
+    "ratio": 1.04,
     "level": "normal"
    },
    "measured": {
@@ -39,22 +39,14 @@
    "official": {
     "ok": true,
     "ongoing": [],
-    "recent": [
-     {
-      "id": "https://status.openai.com//incidents/01M9HNXJMJS7GX6CTBV93TCCWH",
-      "title": "Elevated errors with Codex and ChatGPT conversations",
-      "link": "https://status.openai.com//incidents/01M9HNXJMJS7GX6CTBV93TCCWH",
-      "date": "12/11 15:27",
-      "state": "resolved"
-     }
-    ],
+    "recent": [],
     "week_count": 4
    },
    "buzz": {
     "ok": true,
-    "day": 34,
-    "avg": 25.1,
-    "ratio": 1.35,
+    "day": 35,
+    "avg": 31.3,
+    "ratio": 1.12,
     "level": "normal"
    },
    "measured": {
@@ -81,9 +73,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 3,
-    "avg": 3.9,
-    "ratio": 0.78,
+    "day": 5,
+    "avg": 4.4,
+    "ratio": 1.13,
     "level": "normal"
    },
    "measured": {
