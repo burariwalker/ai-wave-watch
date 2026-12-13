@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T00:59:44.226707+00:00",
+ "updated": "2026-12-13T02:44:35.752421+00:00",
  "products": {
   "claude_code": {
    "name": "Claude Code",
@@ -11,22 +11,14 @@
    "official": {
     "ok": true,
     "ongoing": [],
-    "recent": [
-     {
-      "id": "https://status.claude.com/incidents/ny2cxjf1b0hr",
-      "title": "Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 fast mode",
-      "link": "https://status.claude.com/incidents/ny2cxjf1b0hr",
-      "date": "12/11 10:17",
-      "state": "resolved"
-     }
-    ],
+    "recent": [],
     "week_count": 2
    },
    "buzz": {
     "ok": true,
-    "day": 24,
-    "avg": 18.7,
-    "ratio": 1.28,
+    "day": 27,
+    "avg": 19.3,
+    "ratio": 1.4,
     "level": "normal"
    },
    "measured": {
@@ -60,9 +52,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 29,
-    "avg": 29.3,
-    "ratio": 0.99,
+    "day": 34,
+    "avg": 25.1,
+    "ratio": 1.35,
     "level": "normal"
    },
    "measured": {
@@ -89,9 +81,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 2,
-    "avg": 3.7,
-    "ratio": 0.54,
+    "day": 3,
+    "avg": 3.9,
+    "ratio": 0.78,
     "level": "normal"
    },
    "measured": {
