@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T10:57:02.615797+00:00",
+ "updated": "2026-12-13T00:59:44.226707+00:00",
  "products": {
   "claude_code": {
    "name": "Claude Code",
@@ -24,10 +24,10 @@
    },
    "buzz": {
     "ok": true,
-    "day": 40,
-    "avg": 17.9,
-    "ratio": 2.24,
-    "level": "high"
+    "day": 24,
+    "avg": 18.7,
+    "ratio": 1.28,
+    "level": "normal"
    },
    "measured": {
     "enabled": false
@@ -35,7 +35,7 @@
    "x": {
     "enabled": false
    },
-   "overall": "yellow"
+   "overall": "green"
   },
   "codex": {
    "name": "Codex",
@@ -60,9 +60,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 51,
-    "avg": 33.3,
-    "ratio": 1.53,
+    "day": 29,
+    "avg": 29.3,
+    "ratio": 0.99,
     "level": "normal"
    },
    "measured": {
@@ -89,9 +89,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 8,
-    "avg": 4.3,
-    "ratio": 1.87,
+    "day": 2,
+    "avg": 3.7,
+    "ratio": 0.54,
     "level": "normal"
    },
    "measured": {
@@ -140,11 +140,11 @@
    "assigned": "claude_code",
    "assigned_name": "Claude Code",
    "fit": "◎",
-   "light": "yellow",
-   "verdict": "watch",
-   "why": "不満の声が急増",
-   "backup": "gemini",
-   "backup_name": "Gemini",
+   "light": "green",
+   "verdict": "ok",
+   "why": "平常",
+   "backup": null,
+   "backup_name": null,
    "suggested": "gemini",
    "suggested_name": "Gemini",
    "suggested_fit": "◎"
