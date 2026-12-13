@@ -7,6 +7,9 @@ on:
   push:                       # 仕組みのファイルを直したときも1回動かす
     branches: [main]
     paths: [monitor.py, config.json, .github/workflows/watch.yml]
+concurrency:              # 外部タイマーと重なっても1つずつ順番に動かす
+  group: watch
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:

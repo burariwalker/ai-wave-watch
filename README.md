@@ -13,3 +13,26 @@ Xの声も数えるときは、GitHubの Secrets に X_BEARER_TOKEN を登録（
 
 手元で試す:  python monitor.py --dry-run
 くわしい手順は Claude Doc「生成AIの波 見張り番：作り方の比較と試作」を参照。
+
+## 30分おきに確実に動かす（外部タイマー）
+
+GitHub の自動実行（schedule）は、動き始めたばかりのリポジトリだと半日に1回ほどに間引かれることがあります。
+無料の外部タイマー（cron-job.org）から30分おきに「1回動かして」と GitHub に頼むと、確実に動きます。
+
+1. GitHub で「この見張り番を動かすだけ」の鍵を作る
+   Settings（右上の自分のアイコン）→ Developer settings → Personal access tokens → Fine-grained tokens → Generate new token
+   - Repository access：Only select repositories → ai-wave-watch
+   - Permissions：Actions を Read and write（ほかは触らない）
+   - 有効期限：1年など。切れたら作り直して 3. の鍵を差し替える
+2. cron-job.org で無料アカウントを作る
+3. 「CREATE CRONJOB」で次のように登録する
+   - URL：`https://api.github.com/repos/burariwalker/ai-wave-watch/actions/workflows/watch.yml/dispatches`
+   - 実行間隔：Every 30 minutes
+   - ADVANCED タブ
+     - Request method：POST
+     - Headers：`Authorization` = `Bearer （1.の鍵）`、`Accept` = `application/vnd.github+json`、`User-Agent` = `ai-wave-watch`
+     - Request body：`{"ref":"main"}`
+4. 「TEST RUN」で 204 が返れば成功。GitHub の Actions に「workflow_dispatch」の実行が並びます
+
+鍵は cron-job.org と GitHub の中だけに置き、ほかの場所に貼らないでください。
+重なって動いても、設定（concurrency）で1つずつ順番に動きます。
