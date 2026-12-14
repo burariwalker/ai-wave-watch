@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T04:33:51.003047+00:00",
+ "updated": "2026-12-14T05:23:27.108841+00:00",
  "products": {
   "claude_code": {
    "name": "Claude Code",
@@ -17,8 +17,8 @@
    "buzz": {
     "ok": true,
     "day": 15,
-    "avg": 16.9,
-    "ratio": 0.89,
+    "avg": 19.0,
+    "ratio": 0.79,
     "level": "normal"
    },
    "measured": {
@@ -53,8 +53,8 @@
    "buzz": {
     "ok": true,
     "day": 58,
-    "avg": 35.4,
-    "ratio": 1.64,
+    "avg": 35.6,
+    "ratio": 1.63,
     "level": "normal"
    },
    "measured": {
@@ -99,14 +99,14 @@
   {
    "name": "司令塔",
    "job": "仕事を受けて各役に振り分ける",
-   "assigned": "codex",
-   "assigned_name": "Codex",
-   "fit": "◎",
-   "light": "red",
-   "verdict": "swap",
-   "why": "公式に障害あり",
-   "backup": "claude_code",
-   "backup_name": "Claude Code",
+   "assigned": "claude_code",
+   "assigned_name": "Claude Code",
+   "fit": "○",
+   "light": "green",
+   "verdict": "ok",
+   "why": "平常",
+   "backup": null,
+   "backup_name": null,
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -201,5 +201,139 @@
    "suggested_name": "Codex",
    "suggested_fit": "◎"
   }
- ]
+ ],
+ "aimap": {
+  "ais": [
+   {
+    "key": "claude_code",
+    "label": "Claude",
+    "overall": "green",
+    "models": [
+     {
+      "family": "fable",
+      "name": "Fable 5.2",
+      "since": "2026-12-14",
+      "first": true
+     },
+     {
+      "family": "opus",
+      "name": "Opus 5.5",
+      "since": "2026-12-14",
+      "first": true
+     },
+     {
+      "family": "sonnet",
+      "name": "Sonnet 5.5",
+      "since": "2026-12-14",
+      "first": true
+     },
+     {
+      "family": "haiku",
+      "name": "Haiku 5.5",
+      "since": "2026-12-14",
+      "first": true
+     }
+    ],
+    "models_ok": true,
+    "roles": [
+     "司令塔",
+     "点検"
+    ],
+    "worst": "ok"
+   },
+   {
+    "key": "codex",
+    "label": "ChatGPT / Codex",
+    "overall": "red",
+    "models": [
+     {
+      "family": "default",
+      "name": "GPT-6.3 Astra",
+      "label": "Codexの標準",
+      "since": "2026-12-14",
+      "first": true
+     },
+     {
+      "family": "astra",
+      "name": "GPT-6.3 Astra",
+      "since": "2026-12-14",
+      "first": true
+     },
+     {
+      "family": "sol",
+      "name": "GPT-6.2 Sol",
+      "since": "2026-12-14",
+      "first": true
+     },
+     {
+      "family": "terra",
+      "name": "GPT-6.1 Terra",
+      "since": "2026-12-14",
+      "first": true
+     }
+    ],
+    "models_ok": true,
+    "roles": [
+     "実装",
+     "記録係",
+     "ブラウザ"
+    ],
+    "worst": "swap"
+   },
+   {
+    "key": "gemini",
+    "label": "Gemini",
+    "overall": "green",
+    "models": [
+     {
+      "family": "flash",
+      "name": "Gemini 25 Flash",
+      "since": "2026-12-14",
+      "first": true
+     },
+     {
+      "family": "flash-lite",
+      "name": "Gemini 25 Flash-Lite",
+      "since": "2026-12-14",
+      "first": true
+     },
+     {
+      "family": "pro",
+      "name": "Gemini 25 Pro",
+      "since": "2026-12-14",
+      "first": true
+     }
+    ],
+    "models_ok": true,
+    "roles": [
+     "調べもの",
+     "見守り"
+    ],
+    "worst": "ok"
+   }
+  ],
+  "table": {
+   "light": "gray",
+   "why": "未接続（見張り番の設定の担当で判定中）",
+   "aligned": [],
+   "source": "見張り番の設定"
+  },
+  "proposals": {
+   "waiting": null,
+   "suggest": [
+    "実装",
+    "記録係",
+    "ブラウザ"
+   ]
+  },
+  "exbrain": {
+   "light": "gray",
+   "why": "未接続（読むだけの鍵 EXBRAIN_READ_TOKEN が未登録）",
+   "mode": null,
+   "last_run": null,
+   "last_result": null,
+   "last_tidy": null,
+   "last_update": null
+  }
+ }
 }
