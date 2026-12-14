@@ -88,7 +88,7 @@
     {
       "name": "司令塔",
       "job": "仕事を受けて各役に振り分ける",
-      "assigned": "codex",
+      "assigned": "claude_code",
       "suggested": "codex",
       "fit": {
         "codex": "◎",
@@ -210,5 +210,39 @@
       "アホになった",
       "性能落ちた"
     ]
+  },
+  "aimap": {
+    "_説明": "一番上の「AI地図」。models は各社の公式ページから今のモデル名を拾う場所（キー・課金なし、models_interval_hours ごと）。exbrain は担当表と毎晩の片付けを読む非公開リポジトリ（Secrets の EXBRAIN_READ_TOKEN があるときだけ。出すのは状態だけ）",
+    "models_interval_hours": 6,
+    "models": {
+      "claude": {
+        "label": "Claude",
+        "parser": "claude",
+        "urls": [
+          "https://platform.claude.com/docs/en/about-claude/models/overview.md",
+          "https://platform.claude.com/docs/en/models/overview"
+        ]
+      },
+      "codex": {
+        "label": "ChatGPT / Codex",
+        "parser": "codex",
+        "urls": [
+          "https://learn.chatgpt.com/docs/changelog.md",
+          "https://learn.chatgpt.com/docs/changelog"
+        ]
+      },
+      "gemini": {
+        "label": "Gemini",
+        "parser": "gemini",
+        "urls": [
+          "https://ai.google.dev/gemini-api/docs/models?hl=en"
+        ]
+      }
+    }
+  },
+  "exbrain": {
+    "repo": "burariwalker/exbrain-memory",
+    "branch": "master",
+    "vault": "exbrain"
   }
 }

@@ -10,11 +10,14 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parents[1]
 work = Path(tempfile.mkdtemp())
 shutil.copy(SRC / "monitor.py", work)
+shutil.copy(SRC / "aimap.py", work)
 cfg = json.loads((SRC / "config.json").read_text(encoding="utf-8"))
 for p in cfg["products"]:
     p["measured"]["enabled"] = True          # テストでは実測も有効にする
 cfg["measured_interval_hours"] = 0           # 毎回読みに行く
 cfg["x"]["interval_hours"] = 0               # Xも毎回数える
+for r in cfg["roles"]:                        # 役割のテストは「点検＝Claude Code、ほかはCodex」の前提で書いてある
+    r["assigned"] = "claude_code" if r["name"] == "点検" else "codex"
 import os  # noqa: E402
 os.environ["X_BEARER_TOKEN"] = "dummy-for-test"   # 本物のキーではない
 (work / "config.json").write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
@@ -64,6 +67,8 @@ def x_counts(spike):
 
 
 def fake_fetch(url, timeout=20, headers=None):
+    if "platform.claude.com" in url or "learn.chatgpt.com" in url or "ai.google.dev" in url:
+        return None                          # モデル名の読み取りは tests/test_aimap.py で確かめる
     if "api.x.com" in url:
         assert headers and headers["Authorization"] == "Bearer dummy-for-test"
         x_queries.append(url)

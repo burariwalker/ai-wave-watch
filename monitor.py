@@ -8,6 +8,7 @@
      X（旧Twitter）も、キー（X_BEARER_TOKEN）を登録したときだけ、1日1回数える（日本語の声も入る）
   3. 前回からの「変化」だけを通知（ntfy / Discord / LINE のうち設定したもの）
   4. docs/index.html（ダッシュボード）と docs/data.json を書き出す
+  5. 一番上に「AI地図」（今のモデル・担当表・入れ替え案・Exbrainの片付け）を出す（aimap.py）
 
 使うのはPython標準ライブラリだけ（pip install 不要）。
 使い方:  python monitor.py            … 本番（ネットに取りに行く）
@@ -25,6 +26,9 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import aimap  # noqa: E402
 
 BASE = Path(__file__).resolve().parent
 JST = timezone(timedelta(hours=9))
@@ -407,7 +411,7 @@ LIGHT = {"red": ("#d64545", "公式に障害あり"), "orange": ("#e2701f", "実
          "green": ("#2e9e5b", "平常"), "gray": ("#888", "一部取得できず")}
 
 
-def render_html(cur, history, now, roles=None):
+def render_html(cur, history, now, roles=None, am=None):
     cards = []
     for key, c in cur.items():
         color, label = LIGHT[c["overall"]]
@@ -452,6 +456,7 @@ p{{font-size:14px;margin:6px 0}} .links{{font-size:12px}} small{{color:#888}}
 </style></head><body>
 <h1>生成AIの波 見張り番</h1>
 <div class="upd">最終更新 {now.astimezone(JST).strftime('%Y-%m-%d %H:%M')}（日本時間）</div>
+{aimap.render(am, html.escape)}
 {roles_html(roles or [])}
 <div class="grid">{''.join(cards)}</div>
 <p class="note">赤＝公式が障害を出している／橙＝性能の実測で劣化／黄＝「劣化した」系の書き込み（Hacker News、設定していればXも）がふだんの2倍以上／緑＝平常。
@@ -542,20 +547,48 @@ def main():
                          "buzz": buzz, "measured": measured, "x": xbuzz,
                          "overall": overall(official, buzz, measured, xbuzz)}
 
+    # AI地図：Exbrain（非公開）の担当表と片付けの状態を読み、担当は担当表にそろえる
+    ex = aimap.check_exbrain(cfg, cfg.get("roles", []), now)
+    aligned = aimap.align_roles(cfg, ex)
+    if aligned:   # 見張り番側の担当（config.json の assigned）を担当表に合わせて保存
+        raw = json.loads((BASE / "config.json").read_text(encoding="utf-8"))
+        for r in raw.get("roles", []):
+            r["assigned"] = next(x["assigned"] for x in cfg["roles"] if x["name"] == r["name"])
+        (BASE / "config.json").write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     roles = evaluate_roles(cfg, cur)
-    notify(diff_events(prev, cur) + diff_roles(state.get("roles"), roles), dry_run)
+
+    am_prev = state.get("aimap", {})
+    mcfg = cfg.get("aimap", {})
+    last = am_prev.get("models_checked")
+    if not last or now - datetime.fromisoformat(last) >= timedelta(hours=mcfg.get("models_interval_hours", 6)):
+        models, model_events = aimap.check_models(mcfg, fetch, am_prev.get("models", {}),
+                                                  now.astimezone(JST).date().isoformat())
+        checked = now.isoformat()
+    else:
+        models, model_events, checked = am_prev.get("models", {}), [], last
+    am = aimap.build(cfg, cur, roles, ex, models, aligned, now)
+
+    notify(diff_events(prev, cur) + diff_roles(state.get("roles"), roles) + model_events
+           + aimap.diff_exbrain(am_prev.get("exbrain"), am["exbrain"]), dry_run)
 
     history.append({"t": now.isoformat(), **{k: v["buzz"].get("ratio") for k, v in cur.items()}})
     history = history[-1000:]  # 30分おきで約3週間分
-    state_path.write_text(json.dumps({"current": cur, "roles": roles, "history": history},
+    state_path.write_text(json.dumps({"current": cur, "roles": roles, "history": history,
+                                      "aimap": {"models": models, "models_checked": checked,
+                                                "exbrain": {"light": am["exbrain"]["light"],
+                                                            "why": am["exbrain"]["why"]}}},
                                      ensure_ascii=False, indent=1), encoding="utf-8")
     (BASE / "docs").mkdir(exist_ok=True)
-    (BASE / "docs" / "index.html").write_text(render_html(cur, history, now, roles), encoding="utf-8")
+    (BASE / "docs" / "index.html").write_text(render_html(cur, history, now, roles, am), encoding="utf-8")
     (BASE / "docs" / "data.json").write_text(
-        json.dumps({"updated": now.isoformat(), "products": cur, "roles": roles}, ensure_ascii=False, indent=1),
-        encoding="utf-8")
+        json.dumps({"updated": now.isoformat(), "products": cur, "roles": roles, "aimap": am},
+                   ensure_ascii=False, indent=1), encoding="utf-8")
+    # ログは公開されるので、Exbrain については色だけを出す
     print("完了:", {k: v["overall"] for k, v in cur.items()},
-          {r["name"]: r["verdict"] for r in roles})
+          {r["name"]: r["verdict"] for r in roles},
+          "担当表:", am["table"]["light"], "Exbrain:", am["exbrain"]["light"],
+          "モデル:", {k: [m["name"] for m in v.get("models", [])] for k, v in models.items()})
 
 
 if __name__ == "__main__":
