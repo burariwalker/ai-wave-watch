@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T17:22:38.419721+00:00",
+ "updated": "2026-12-14T04:33:51.003047+00:00",
  "products": {
   "claude_code": {
    "name": "Claude Code",
@@ -16,9 +16,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 20,
-    "avg": 19.1,
-    "ratio": 1.04,
+    "day": 15,
+    "avg": 16.9,
+    "ratio": 0.89,
     "level": "normal"
    },
    "measured": {
@@ -38,15 +38,23 @@
    },
    "official": {
     "ok": true,
-    "ongoing": [],
+    "ongoing": [
+     {
+      "id": "https://status.openai.com//incidents/01M9RNR3B60NGC52DM88NQ673R",
+      "title": "Elevated error rates in ChatGPT, Codex",
+      "link": "https://status.openai.com//incidents/01M9RNR3B60NGC52DM88NQ673R",
+      "date": "12/14 06:56",
+      "state": "ongoing"
+     }
+    ],
     "recent": [],
-    "week_count": 4
+    "week_count": 5
    },
    "buzz": {
     "ok": true,
-    "day": 35,
-    "avg": 31.3,
-    "ratio": 1.12,
+    "day": 58,
+    "avg": 35.4,
+    "ratio": 1.64,
     "level": "normal"
    },
    "measured": {
@@ -55,7 +63,7 @@
    "x": {
     "enabled": false
    },
-   "overall": "green"
+   "overall": "red"
   },
   "gemini": {
    "name": "Gemini",
@@ -74,8 +82,8 @@
    "buzz": {
     "ok": true,
     "day": 5,
-    "avg": 4.4,
-    "ratio": 1.13,
+    "avg": 4.3,
+    "ratio": 1.17,
     "level": "normal"
    },
    "measured": {
@@ -94,11 +102,11 @@
    "assigned": "codex",
    "assigned_name": "Codex",
    "fit": "◎",
-   "light": "green",
-   "verdict": "ok",
-   "why": "平常",
-   "backup": null,
-   "backup_name": null,
+   "light": "red",
+   "verdict": "swap",
+   "why": "公式に障害あり",
+   "backup": "claude_code",
+   "backup_name": "Claude Code",
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -109,11 +117,11 @@
    "assigned": "codex",
    "assigned_name": "Codex",
    "fit": "◎",
-   "light": "green",
-   "verdict": "ok",
-   "why": "平常",
-   "backup": null,
-   "backup_name": null,
+   "light": "red",
+   "verdict": "swap",
+   "why": "公式に障害あり",
+   "backup": "claude_code",
+   "backup_name": "Claude Code",
    "suggested": "claude_code",
    "suggested_name": "Claude Code",
    "suggested_fit": "◎"
@@ -136,9 +144,9 @@
   {
    "name": "調べもの",
    "job": "調べて出典つきで50_知見に残す",
-   "assigned": "codex",
-   "assigned_name": "Codex",
-   "fit": "○",
+   "assigned": "gemini",
+   "assigned_name": "Gemini",
+   "fit": "◎",
    "light": "green",
    "verdict": "ok",
    "why": "平常",
@@ -154,11 +162,11 @@
    "assigned": "codex",
    "assigned_name": "Codex",
    "fit": "◎",
-   "light": "green",
-   "verdict": "ok",
-   "why": "平常",
-   "backup": null,
-   "backup_name": null,
+   "light": "red",
+   "verdict": "swap",
+   "why": "公式に障害あり",
+   "backup": "gemini",
+   "backup_name": "Gemini",
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -169,11 +177,11 @@
    "assigned": "codex",
    "assigned_name": "Codex",
    "fit": "◎",
-   "light": "green",
-   "verdict": "ok",
-   "why": "平常",
-   "backup": null,
-   "backup_name": null,
+   "light": "red",
+   "verdict": "swap",
+   "why": "公式に障害あり",
+   "backup": "claude_code",
+   "backup_name": "Claude Code",
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -181,8 +189,8 @@
   {
    "name": "見守り",
    "job": "期限や見守りリストの変化を知らせる",
-   "assigned": "codex",
-   "assigned_name": "Codex",
+   "assigned": "gemini",
+   "assigned_name": "Gemini",
    "fit": "◎",
    "light": "green",
    "verdict": "ok",
