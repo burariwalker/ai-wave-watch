@@ -227,7 +227,6 @@
         "label": "ChatGPT / Codex",
         "parser": "codex",
         "urls": [
-          "https://learn.chatgpt.com/docs/changelog.md",
           "https://learn.chatgpt.com/docs/changelog"
         ]
       },

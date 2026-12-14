@@ -59,7 +59,10 @@ def parse_codex(text):
     if default:
         out.append({"family": "default", "name": default.group(1), "label": "Codexの標準"})
     for fam, ver in sorted(best.items(), key=lambda kv: _ver(kv[1]), reverse=True)[:3]:
-        out.append({"family": fam.lower(), "name": f"GPT-{ver} {fam}"})
+        name = f"GPT-{ver} {fam}"
+        if default and name == default.group(1):
+            continue                     # 標準のモデルと同じなら2回は出さない
+        out.append({"family": fam.lower(), "name": name})
     return out
 
 
@@ -68,9 +71,10 @@ GEMINI_SKIP = ("tts", "live", "image", "transcribe", "embedding", "robotics", "p
 
 
 def parse_gemini(text):
-    """Gemini API のモデル一覧から、文章向けモデルの系統ごと（Flash・Pro など）の一番新しい版を拾う"""
+    """Gemini API のモデル一覧から、文章向けモデルの系統ごと（Flash・Pro など）の一番新しい版を拾う
+    版は「4」「3.8」の形だけ（ページ内リンクの gemini-25-flash のような点の抜けた書き方は数えない）"""
     best = {}
-    for ver, fam in re.findall(r"\bgemini-(\d+(?:\.\d+)?)-([a-z]+(?:-[a-z]+)*)\b", text):
+    for ver, fam in re.findall(r"\bgemini-(\d(?:\.\d{1,2})?)-([a-z]+(?:-[a-z]+)*)\b", text):
         if any(w in fam for w in GEMINI_SKIP):
             continue
         if _ver(ver) > _ver(best.get(fam, "0")):

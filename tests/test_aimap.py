@@ -22,10 +22,10 @@ Added GPT-6.2 Sol and Astra to model catalogs, with Sol as the default. Retiring
 GPT-5.6 Sol → GPT-6.2 Sol, GPT-5.6 Terra → GPT-6.1 Terra. The GPT-6 The"""
 cx = aimap.parse_codex(codex_page)
 assert cx[0] == {"family": "default", "name": "GPT-6.3 Astra", "label": "Codexの標準"}, cx
-assert [m["name"] for m in cx[1:]] == ["GPT-6.3 Astra", "GPT-6.2 Sol", "GPT-6.1 Terra"], cx
+assert [m["name"] for m in cx[1:]] == ["GPT-6.2 Sol", "GPT-6.1 Terra"], cx   # 標準と同じ Astra は2回出さない
 
 gemini_page = """`gemini-4-argon` `gemini-3.8-flash` `gemini-3.8-live` `gemini-3.8-flash-tts` `gemini-3.5-flash-lite`
-`gemini-3.1-pro-preview` `gemini-2.5-pro` `gemini-embedding-2` `gemini-3.1-flash-image`"""
+`gemini-3.1-pro-preview` `gemini-2.5-pro` <a href="#gemini-25-flash"> /models/gemini-25-pro `gemini-embedding-2` `gemini-3.1-flash-image`"""
 assert [m["name"] for m in aimap.parse_gemini(gemini_page)] == \
     ["Gemini 4 Argon", "Gemini 3.8 Flash", "Gemini 3.5 Flash-Lite"]
 

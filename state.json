@@ -282,64 +282,9 @@
      }
     ],
     "source": "https://platform.claude.com/docs/en/about-claude/models/overview.md"
-   },
-   "codex": {
-    "ok": true,
-    "models": [
-     {
-      "family": "default",
-      "name": "GPT-6.3 Astra",
-      "label": "Codexの標準",
-      "since": "2026-12-14",
-      "first": true
-     },
-     {
-      "family": "astra",
-      "name": "GPT-6.3 Astra",
-      "since": "2026-12-14",
-      "first": true
-     },
-     {
-      "family": "sol",
-      "name": "GPT-6.2 Sol",
-      "since": "2026-12-14",
-      "first": true
-     },
-     {
-      "family": "terra",
-      "name": "GPT-6.1 Terra",
-      "since": "2026-12-14",
-      "first": true
-     }
-    ],
-    "source": "https://learn.chatgpt.com/docs/changelog.md"
-   },
-   "gemini": {
-    "ok": true,
-    "models": [
-     {
-      "family": "flash",
-      "name": "Gemini 25 Flash",
-      "since": "2026-12-14",
-      "first": true
-     },
-     {
-      "family": "flash-lite",
-      "name": "Gemini 25 Flash-Lite",
-      "since": "2026-12-14",
-      "first": true
-     },
-     {
-      "family": "pro",
-      "name": "Gemini 25 Pro",
-      "since": "2026-12-14",
-      "first": true
-     }
-    ],
-    "source": "https://ai.google.dev/gemini-api/docs/models?hl=en"
    }
   },
-  "models_checked": "2026-12-14T05:23:27.108841+00:00",
+  "models_checked": null,
   "exbrain": {
    "light": "gray",
    "why": "未接続（読むだけの鍵 EXBRAIN_READ_TOKEN が未登録）"
