@@ -136,7 +136,7 @@
     {
       "name": "調べもの",
       "job": "調べて出典つきで50_知見に残す",
-      "assigned": "codex",
+      "assigned": "gemini",
       "suggested": "gemini",
       "fit": {
         "gemini": "◎",
@@ -182,7 +182,7 @@
     {
       "name": "見守り",
       "job": "期限や見守りリストの変化を知らせる",
-      "assigned": "codex",
+      "assigned": "gemini",
       "suggested": "codex",
       "fit": {
         "codex": "◎",
