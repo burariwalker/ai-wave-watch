@@ -27,7 +27,7 @@ jobs:
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}   # Xの声も数えるときだけ登録（有料）
-          EXBRAIN_READ_TOKEN: ${{ secrets.EXBRAIN_READ_TOKEN }}   # AI地図でExbrainの担当表と片付けを読む鍵（読むだけ）
+          EXBRAIN_READ_TOKEN: ${{ secrets.EXBRAIN_READ_TOKEN }}   # AI地図でExbrainの担当表と片付けを読む鍵（読むだけ。exbrain-memory 限定、Contents と Actions が Read-only）
         run: python monitor.py
       - name: 結果を保存
         run: |
