@@ -51,9 +51,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 59,
-    "avg": 35.9,
-    "ratio": 1.65,
+    "day": 60,
+    "avg": 35.6,
+    "ratio": 1.69,
     "level": "normal"
    },
    "measured": {
@@ -261,6 +261,12 @@
    "claude_code": 0.84,
    "codex": 1.65,
    "gemini": 1.17
+  },
+  {
+   "t": "2026-12-14T07:36:42.719369+00:00",
+   "claude_code": 0.84,
+   "codex": 1.69,
+   "gemini": 1.17
   }
  ],
  "aimap": {
@@ -347,8 +353,8 @@
   },
   "models_checked": "2026-12-14T05:26:11.789838+00:00",
   "exbrain": {
-   "light": "gray",
-   "why": "未接続（読むだけの鍵 EXBRAIN_READ_TOKEN が未登録）"
+   "light": "green",
+   "why": "片付けは成功"
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T07:10:03.221690+00:00",
+ "updated": "2026-12-14T07:36:42.719369+00:00",
  "products": {
   "claude_code": {
    "name": "Claude Code",
@@ -52,9 +52,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 59,
-    "avg": 35.9,
-    "ratio": 1.65,
+    "day": 60,
+    "avg": 35.6,
+    "ratio": 1.69,
     "level": "normal"
    },
    "measured": {
@@ -307,13 +307,13 @@
    }
   ],
   "table": {
-   "light": "gray",
-   "why": "未接続（見張り番の設定の担当で判定中）",
+   "light": "green",
+   "why": "担当表どおり",
    "aligned": [],
-   "source": "見張り番の設定"
+   "source": "担当表"
   },
   "proposals": {
-   "waiting": null,
+   "waiting": 0,
    "suggest": [
     "実装",
     "記録係",
@@ -321,12 +321,12 @@
    ]
   },
   "exbrain": {
-   "light": "gray",
-   "why": "未接続（読むだけの鍵 EXBRAIN_READ_TOKEN が未登録）",
-   "mode": null,
-   "last_run": null,
-   "last_result": null,
-   "last_tidy": null,
+   "light": "green",
+   "why": "片付けは成功",
+   "mode": "cloud",
+   "last_run": "2026-12-14T03:29:29Z",
+   "last_result": "success",
+   "last_tidy": "2026-12-14T03:29:29Z",
    "last_update": null
   }
  }
