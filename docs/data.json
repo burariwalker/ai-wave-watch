@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T05:23:27.108841+00:00",
+ "updated": "2026-12-14T05:26:11.789838+00:00",
  "products": {
   "claude_code": {
    "name": "Claude Code",
@@ -17,8 +17,8 @@
    "buzz": {
     "ok": true,
     "day": 15,
-    "avg": 19.0,
-    "ratio": 0.79,
+    "avg": 18.9,
+    "ratio": 0.8,
     "level": "normal"
    },
    "measured": {
@@ -53,8 +53,8 @@
    "buzz": {
     "ok": true,
     "day": 58,
-    "avg": 35.6,
-    "ratio": 1.63,
+    "avg": 35.3,
+    "ratio": 1.64,
     "level": "normal"
    },
    "measured": {
@@ -254,12 +254,6 @@
       "first": true
      },
      {
-      "family": "astra",
-      "name": "GPT-6.3 Astra",
-      "since": "2026-12-14",
-      "first": true
-     },
-     {
       "family": "sol",
       "name": "GPT-6.2 Sol",
       "since": "2026-12-14",
@@ -286,20 +280,20 @@
     "overall": "green",
     "models": [
      {
-      "family": "flash",
-      "name": "Gemini 25 Flash",
+      "family": "hydrogen",
+      "name": "Gemini 4 Hydrogen",
       "since": "2026-12-14",
       "first": true
      },
      {
-      "family": "flash-lite",
-      "name": "Gemini 25 Flash-Lite",
+      "family": "neon",
+      "name": "Gemini 4 Neon",
       "since": "2026-12-14",
       "first": true
      },
      {
-      "family": "pro",
-      "name": "Gemini 25 Pro",
+      "family": "carbon",
+      "name": "Gemini 4 Carbon",
       "since": "2026-12-14",
       "first": true
      }
