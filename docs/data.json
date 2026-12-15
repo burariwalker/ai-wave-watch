@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T03:58:48.250454+00:00",
+ "updated": "2026-12-15T23:15:02.227362+00:00",
  "products": {
   "claude_code": {
    "name": "Claude Code",
@@ -16,9 +16,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 24,
-    "avg": 17.9,
-    "ratio": 1.34,
+    "day": 34,
+    "avg": 20.4,
+    "ratio": 1.66,
     "level": "normal"
    },
    "measured": {
@@ -55,13 +55,13 @@
       "state": "resolved"
      }
     ],
-    "week_count": 5
+    "week_count": 4
    },
    "buzz": {
     "ok": true,
-    "day": 68,
-    "avg": 30.7,
-    "ratio": 2.21,
+    "day": 89,
+    "avg": 42.9,
+    "ratio": 2.08,
     "level": "high"
    },
    "measured": {
@@ -88,10 +88,10 @@
    },
    "buzz": {
     "ok": true,
-    "day": 6,
-    "avg": 4.4,
-    "ratio": 1.35,
-    "level": "normal"
+    "day": 12,
+    "avg": 5.7,
+    "ratio": 2.1,
+    "level": "high"
    },
    "measured": {
     "enabled": false
@@ -99,7 +99,7 @@
    "x": {
     "enabled": false
    },
-   "overall": "green"
+   "overall": "yellow"
   }
  },
  "roles": [
@@ -154,11 +154,11 @@
    "assigned": "gemini",
    "assigned_name": "Gemini",
    "fit": "◎",
-   "light": "green",
-   "verdict": "ok",
-   "why": "平常",
-   "backup": null,
-   "backup_name": null,
+   "light": "yellow",
+   "verdict": "watch",
+   "why": "不満の声が急増",
+   "backup": "claude_code",
+   "backup_name": "Claude Code",
    "suggested": "gemini",
    "suggested_name": "Gemini",
    "suggested_fit": "◎"
@@ -172,8 +172,8 @@
    "light": "yellow",
    "verdict": "watch",
    "why": "不満の声が急増",
-   "backup": "gemini",
-   "backup_name": "Gemini",
+   "backup": "claude_code",
+   "backup_name": "Claude Code",
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -199,11 +199,11 @@
    "assigned": "gemini",
    "assigned_name": "Gemini",
    "fit": "◎",
-   "light": "green",
-   "verdict": "ok",
-   "why": "平常",
-   "backup": null,
-   "backup_name": null,
+   "light": "yellow",
+   "verdict": "watch",
+   "why": "不満の声が急増",
+   "backup": "claude_code",
+   "backup_name": "Claude Code",
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -284,7 +284,7 @@
    {
     "key": "gemini",
     "label": "Gemini",
-    "overall": "green",
+    "overall": "yellow",
     "models": [
      {
       "family": "hydrogen",
@@ -310,7 +310,7 @@
      "調べもの",
      "見守り"
     ],
-    "worst": "ok"
+    "worst": "watch"
    }
   ],
   "table": {
@@ -324,8 +324,8 @@
    "suggest": []
   },
   "exbrain": {
-   "light": "green",
-   "why": "片付けは成功",
+   "light": "red",
+   "why": "36時間以上、片付けが成功していない",
    "mode": "cloud",
    "last_run": "2026-12-14T03:29:29Z",
    "last_result": "success",
