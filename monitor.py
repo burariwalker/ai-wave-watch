@@ -1,12 +1,12 @@
 """
 生成AIの「波」見張り番（最小試作）
 
-やること（30分おきなどに1回動かす想定）
+やること（毎朝1回動かす想定）
   1. 公式ステータス（Claude / OpenAI / Google）のRSSを読み、障害が「進行中か・解決済みか」を判定
   2. Hacker Newsの無料検索APIで「nerfed / degraded / worse」などの声の量を数え、
      直近24時間がふだん（直近7日の1日平均）の何倍かを出す
      X（旧Twitter）も、キー（X_BEARER_TOKEN）を登録したときだけ、1日1回数える（日本語の声も入る）
-  3. 前回からの「変化」だけを通知（ntfy / Discord / LINE のうち設定したもの）
+  3. 前回からの「変化」だけを通知（GitHubのお知らせ＝メール。ほかに ntfy / Discord / LINE も設定すれば使える）
   4. docs/index.html（ダッシュボード）と docs/data.json を書き出す
   5. 一番上に「AI地図」（今のモデル・担当表・入れ替え案・Exbrainの片付け）を出す（aimap.py）
 
@@ -391,6 +391,16 @@ def notify(msgs, dry_run=False):
             headers={"Content-Type": "application/json",
                      "Authorization": f"Bearer {os.environ['LINE_CHANNEL_TOKEN']}"})
         sent |= _send(req)
+    repo, gh_token = os.getenv("GITHUB_REPOSITORY"), os.getenv("GITHUB_TOKEN")
+    if repo and gh_token:  # GitHubに「お知らせ」（Issue）を1件書く → GitHubが持ち主にメールを送る（鍵の登録いらず）
+        owner, name = repo.split("/", 1)
+        today = datetime.now(JST).strftime("%m/%d")
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{repo}/issues",
+            data=json.dumps({"title": f"AIの波 見張り番：{today} の変化（{len(msgs)}件）",
+                             "body": body + f"\n\nダッシュボード：https://{owner}.github.io/{name}/docs/"}).encode(),
+            headers={"Authorization": f"Bearer {gh_token}", "Accept": "application/vnd.github+json"})
+        sent |= _send(req)
     if not sent:
         print("[通知先が未設定のため画面表示のみ]\n" + body)
 
@@ -573,7 +583,7 @@ def main():
            + aimap.diff_exbrain(am_prev.get("exbrain"), am["exbrain"]), dry_run)
 
     history.append({"t": now.isoformat(), **{k: v["buzz"].get("ratio") for k, v in cur.items()}})
-    history = history[-1000:]  # 30分おきで約3週間分
+    history = history[-1000:]  # 記録は最新1000回分まで残す
     state_path.write_text(json.dumps({"current": cur, "roles": roles, "history": history,
                                       "aimap": {"models": models, "models_checked": checked,
                                                 "exbrain": {"light": am["exbrain"]["light"],

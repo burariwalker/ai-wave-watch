@@ -1,42 +1,27 @@
 # 生成AIの波 見張り番（最小試作）
 
-Claude Code / Codex / Gemini の「公式の障害」「性能の実測（任意）」「劣化した、という声の量（Hacker News、任意でX）」を30分おきに見て、
-ダッシュボード（docs/index.html）を更新し、劣化・回復などの変化があったときだけスマホに通知します。
+Claude Code / Codex / Gemini の「公式の障害」「性能の実測（任意）」「劣化した、という声の量（Hacker News、任意でX）」を毎朝1回見て、
+ダッシュボード（docs/index.html）を更新し、劣化・回復などの変化があった日だけメールで知らせます。
 司令塔AIの役割（司令塔・実装・点検・調べもの・記録係・ブラウザ・見守り）ごとに、担当AIが今ふさわしいかと交代候補も出します。
 
 - monitor.py … 本体（Python標準ライブラリのみ、インストール不要）
 - aimap.py … 画面の一番上の「AI地図」（各AIの今のモデル、担当表、入れ替え案、Exbrainの片付け）
 - config.json … 見張る対象、通知の基準、役割ごとの担当（roles の assigned を書き換えれば担当が変わる）
-- .github/workflows/watch.yml … GitHubで30分おきに動かす設定
-- tests/test_monitor.py, tests/test_aimap.py … ネット無しで動作確認するテスト
+- .github/workflows/watch.yml … GitHubで毎朝1回動かす設定
+- tests/ … ネット無しで動作確認するテスト
 
 Xの声も数えるときは、GitHubの Secrets に X_BEARER_TOKEN を登録（X APIは有料・従量制。1日1回、3製品で1日3回だけ問い合わせる）。
 
 手元で試す:  python monitor.py --dry-run
 くわしい手順は Claude Doc「生成AIの波 見張り番：作り方の比較と試作」を参照。
 
-## 30分おきに確実に動かす（外部タイマー）
+## 動く回数と通知
 
-GitHub の自動実行（schedule）は、動き始めたばかりのリポジトリだと半日に1回ほどに間引かれることがあります。
-無料の外部タイマー（cron-job.org）から30分おきに「1回動かして」と GitHub に頼むと、確実に動きます。
-
-1. GitHub で「この見張り番を動かすだけ」の鍵を作る
-   Settings（右上の自分のアイコン）→ Developer settings → Personal access tokens → Fine-grained tokens → Generate new token
-   - Repository access：Only select repositories → ai-wave-watch
-   - Permissions：Actions を Read and write（ほかは触らない）
-   - 有効期限：1年など。切れたら作り直して 3. の鍵を差し替える
-2. cron-job.org で無料アカウントを作る
-3. 「CREATE CRONJOB」で次のように登録する
-   - URL：`https://api.github.com/repos/burariwalker/ai-wave-watch/actions/workflows/watch.yml/dispatches`
-   - 実行間隔：Every 30 minutes
-   - ADVANCED タブ
-     - Request method：POST
-     - Headers：`Authorization` = `Bearer （1.の鍵）`、`Accept` = `application/vnd.github+json`、`User-Agent` = `ai-wave-watch`
-     - Request body：`{"ref":"main"}`
-4. 「TEST RUN」で 204 が返れば成功。GitHub の Actions に「workflow_dispatch」の実行が並びます
-
-鍵は cron-job.org と GitHub の中だけに置き、ほかの場所に貼らないでください。
-重なって動いても、設定（concurrency）で1つずつ順番に動きます。
+- 毎朝7時（日本時間）に1回動きます。GitHub側の混雑で数時間遅れることがあります。急ぎで見たいときは Actions の「Run workflow」で手動実行できます
+- 変化があった日だけ、このリポジトリに「お知らせ」（Issue）を1件書きます。GitHubが持ち主の登録メールアドレスにメールを送るので、鍵の登録はいりません
+- お知らせはダッシュボードと同じく誰でも見られます。中身はAIの調子とExbrainの状態（色）だけです
+- メールが来ないときは、GitHub の Settings → Notifications で「Email」が有効か、このリポジトリを Watch しているかを見てください
+- ntfy・Discord・LINE にも送りたいときは、使うものだけ Secrets に登録すれば一緒に届きます
 
 ## AI地図（画面の一番上）
 

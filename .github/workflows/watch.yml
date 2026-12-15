@@ -1,17 +1,18 @@
-# GitHubのサーバーで30分おきに monitor.py を動かし、結果（docs/ と state.json）を保存する設定
+# GitHubのサーバーで毎朝1回 monitor.py を動かし、結果（docs/ と state.json）を保存する設定
 name: ai-wave-watch
 on:
   schedule:
-    - cron: "*/30 * * * *"   # 30分おき（GitHub側の混雑で数分遅れることがあります）
+    - cron: "0 22 * * *"     # 毎朝7時（日本時間）。GitHub側の混雑で数時間遅れることがあります
   workflow_dispatch:          # 画面の「Run workflow」ボタンで手動実行もできる
   push:                       # 仕組みのファイルを直したときも1回動かす
     branches: [main]
     paths: [monitor.py, aimap.py, config.json, .github/workflows/watch.yml]
-concurrency:              # 外部タイマーと重なっても1つずつ順番に動かす
+concurrency:              # 手動実行などと重なっても1つずつ順番に動かす
   group: watch
   cancel-in-progress: false
 permissions:
   contents: write
+  issues: write             # 変化があった日に「お知らせ」を書く（GitHubからメールが届く）
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -21,7 +22,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: 見張りを1回実行
-        env:   # 使う通知先だけ、Settings > Secrets に登録（未登録なら通知なし）
+        env:   # メールは鍵なしで届く。ほかの通知先は使うものだけ Settings > Secrets に登録
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # GitHubが自動で用意する鍵（お知らせを書くため）
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
