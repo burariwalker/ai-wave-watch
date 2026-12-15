@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T07:36:42.719369+00:00",
+ "updated": "2026-12-15T03:58:48.250454+00:00",
  "products": {
   "claude_code": {
    "name": "Claude Code",
@@ -12,13 +12,13 @@
     "ok": true,
     "ongoing": [],
     "recent": [],
-    "week_count": 2
+    "week_count": 1
    },
    "buzz": {
     "ok": true,
-    "day": 16,
-    "avg": 19.1,
-    "ratio": 0.84,
+    "day": 24,
+    "avg": 17.9,
+    "ratio": 1.34,
     "level": "normal"
    },
    "measured": {
@@ -38,24 +38,31 @@
    },
    "official": {
     "ok": true,
-    "ongoing": [
+    "ongoing": [],
+    "recent": [
+     {
+      "id": "https://status.openai.com//incidents/01M9VJT5YX934SDTK57YZT3N62",
+      "title": "Elevated error rates across ChatGPT, Codex",
+      "link": "https://status.openai.com//incidents/01M9VJT5YX934SDTK57YZT3N62",
+      "date": "12/15 10:43",
+      "state": "resolved"
+     },
      {
       "id": "https://status.openai.com//incidents/01M9RNR3B60NGC52DM88NQ673R",
       "title": "Elevated error rates in ChatGPT, Codex",
       "link": "https://status.openai.com//incidents/01M9RNR3B60NGC52DM88NQ673R",
-      "date": "12/14 06:56",
-      "state": "ongoing"
+      "date": "12/15 02:27",
+      "state": "resolved"
      }
     ],
-    "recent": [],
     "week_count": 5
    },
    "buzz": {
     "ok": true,
-    "day": 60,
-    "avg": 35.6,
-    "ratio": 1.69,
-    "level": "normal"
+    "day": 68,
+    "avg": 30.7,
+    "ratio": 2.21,
+    "level": "high"
    },
    "measured": {
     "enabled": false
@@ -63,7 +70,7 @@
    "x": {
     "enabled": false
    },
-   "overall": "red"
+   "overall": "yellow"
   },
   "gemini": {
    "name": "Gemini",
@@ -81,9 +88,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 5,
-    "avg": 4.3,
-    "ratio": 1.17,
+    "day": 6,
+    "avg": 4.4,
+    "ratio": 1.35,
     "level": "normal"
    },
    "measured": {
@@ -117,9 +124,9 @@
    "assigned": "codex",
    "assigned_name": "Codex",
    "fit": "◎",
-   "light": "red",
-   "verdict": "swap",
-   "why": "公式に障害あり",
+   "light": "yellow",
+   "verdict": "watch",
+   "why": "不満の声が急増",
    "backup": "claude_code",
    "backup_name": "Claude Code",
    "suggested": "claude_code",
@@ -162,9 +169,9 @@
    "assigned": "codex",
    "assigned_name": "Codex",
    "fit": "◎",
-   "light": "red",
-   "verdict": "swap",
-   "why": "公式に障害あり",
+   "light": "yellow",
+   "verdict": "watch",
+   "why": "不満の声が急増",
    "backup": "gemini",
    "backup_name": "Gemini",
    "suggested": "codex",
@@ -177,9 +184,9 @@
    "assigned": "codex",
    "assigned_name": "Codex",
    "fit": "◎",
-   "light": "red",
-   "verdict": "swap",
-   "why": "公式に障害あり",
+   "light": "yellow",
+   "verdict": "watch",
+   "why": "不満の声が急増",
    "backup": "claude_code",
    "backup_name": "Claude Code",
    "suggested": "codex",
@@ -244,7 +251,7 @@
    {
     "key": "codex",
     "label": "ChatGPT / Codex",
-    "overall": "red",
+    "overall": "yellow",
     "models": [
      {
       "family": "default",
@@ -272,7 +279,7 @@
      "記録係",
      "ブラウザ"
     ],
-    "worst": "swap"
+    "worst": "watch"
    },
    {
     "key": "gemini",
@@ -314,11 +321,7 @@
   },
   "proposals": {
    "waiting": 0,
-   "suggest": [
-    "実装",
-    "記録係",
-    "ブラウザ"
-   ]
+   "suggest": []
   },
   "exbrain": {
    "light": "green",
