@@ -398,7 +398,8 @@ def notify(msgs, dry_run=False):
         req = urllib.request.Request(
             f"https://api.github.com/repos/{repo}/issues",
             data=json.dumps({"title": f"AIの波 見張り番：{today} の変化（{len(msgs)}件）",
-                             "body": body + f"\n\nダッシュボード：https://{owner}.github.io/{name}/docs/"}).encode(),
+                             "body": body + f"\n\nダッシュボード：https://{owner}.github.io/{name}/docs/",
+                             "assignees": [owner]}).encode(),   # 持ち主を担当にすると、確実にメールが届く
             headers={"Authorization": f"Bearer {gh_token}", "Accept": "application/vnd.github+json"})
         sent |= _send(req)
     if not sent:

@@ -24,4 +24,5 @@ body = json.loads(req.data)
 assert "（2件）" in body["title"] and "Opus 5.6" in body["body"]
 assert "https://someone.github.io/ai-wave-watch/docs/" in body["body"]
 assert req.get_header("Authorization") == "Bearer dummy"
+assert body["assignees"] == ["someone"]
 print("OK: 変化があった日だけ、GitHubのお知らせを1件書く")
