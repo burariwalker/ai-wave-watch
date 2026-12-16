@@ -10,64 +10,81 @@ h2{font-size:17px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
 h3{font-size:13px;color:#555;margin:10px 0 4px} ul{margin:0;padding-left:18px;font-size:14px}
 p{font-size:14px;margin:6px 0} .links{font-size:12px} small{color:#888}
 .spark svg{width:100%;height:36px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700}
+summary::-webkit-details-marker{display:none} summary::after{content:"▸";color:#999;font-size:14px}
+details[open]>summary::after{content:"▾"} details[open]>summary{margin-bottom:8px}
+.peek{margin-left:auto;font-size:12px;font-weight:400;color:#666}
+.now{background:#fff;border-radius:10px;padding:10px 14px;box-shadow:0 1px 3px #0001;margin-bottom:12px}
+.now .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eee}
+.now .row:last-of-type{border-bottom:none} .now .big{width:22px;height:22px;border-radius:50%;flex:none}
+.now .nm{font-size:18px;font-weight:700} .now .st{font-size:15px;font-weight:700} .now .why{font-size:13px;color:#555}
+.now .foot{font-size:13px;color:#444;border-top:1px solid #eee;padding-top:8px;margin:4px 0 0}
 .roles{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px #0001;margin-bottom:12px;overflow-x:auto}
 .roles table{border-collapse:collapse;width:100%;font-size:14px} .roles th,.roles td{text-align:left;padding:6px 8px;border-bottom:1px solid #eee;white-space:nowrap}
-.roles th{color:#555;font-weight:600;font-size:12px} .v{font-weight:700} .sub{color:#888;font-size:12px} .note{font-size:12px;color:#666;margin-top:12px}
+.roles th{color:#555;font-weight:600;font-size:12px}
+@media (max-width:640px){body{padding:10px} .roles table.st,.roles table.st tbody,.roles table.st tr,.roles table.st td{display:block;width:auto}
+ .roles table.st tr:first-child{display:none} .roles table.st tr{border-bottom:1px solid #ddd;padding:6px 0}
+ .roles table.st td{border:none;padding:2px 0;white-space:normal}
+ .roles table.st td[data-l]::before{content:attr(data-l) "：";color:#888;font-size:12px}
+ .roles table.st td:first-child::before{content:none}} .v{font-weight:700} .sub{color:#888;font-size:12px} .note{font-size:12px;color:#666;margin-top:12px}
 </style></head><body>
 <h1>生成AIの波 見張り番</h1>
-<div class="upd">最終更新 2026-12-16 12:33（日本時間）</div>
+<div class="upd">最終更新 2026-12-16 14:55（日本時間）</div>
+<section class="now"><div class="row"><span class="big" style="background:#2e9e5b"></span><div><div><span class="nm">Claude Code</span>　<span class="st" style="color:#2e9e5b">平常</span></div><div class="why">いつもどおり</div></div></div><div class="row"><span class="big" style="background:#e0a400"></span><div><div><span class="nm">Codex</span>　<span class="st" style="color:#e0a400">不満の声が急増</span></div><div class="why">Hacker Newsの「劣化した」声がふだんの2.04倍（24時間で92件）</div></div></div><div class="row"><span class="big" style="background:#e0a400"></span><div><div><span class="nm">Gemini</span>　<span class="st" style="color:#e0a400">不満の声が急増</span></div><div class="why">Hacker Newsの「劣化した」声がふだんの2.19倍（24時間で10件）</div></div></div><p class="foot">担当：すべて今のままでよい</p></section>
 
-<section class="roles aimap">
-  <h2>AI地図</h2>
-  <table><tr><th>AI</th><th>今のモデル（変わった日）</th><th>担当している役</th><th>調子</th></tr><tr><td><b>Claude</b></td><td><b>Fable 5.2</b> <span class='sub'>記録開始 12/14</span><br><b>Opus 5.5</b> <span class='sub'>記録開始 12/14</span><br><b>Sonnet 5.5</b> <span class='sub'>記録開始 12/14</span><br><b>Haiku 5.5</b> <span class='sub'>記録開始 12/14</span></td><td>司令塔・点検</td><td><span class='v' style='color:#2e9e5b'>良い</span></td></tr><tr><td><b>ChatGPT / Codex</b></td><td>Codexの標準：<b>GPT-6.3 Astra</b> <span class='sub'>記録開始 12/14</span><br><b>GPT-6.2 Sol</b> <span class='sub'>記録開始 12/14</span><br><b>GPT-6.1 Terra</b> <span class='sub'>記録開始 12/14</span></td><td>実装・記録係・ブラウザ</td><td><span class='v' style='color:#e0a400'>注意（声が急増）</span><br><span class='sub'>様子見</span></td></tr><tr><td><b>Gemini</b></td><td><b>Gemini 4 Hydrogen</b> <span class='sub'>記録開始 12/14</span><br><b>Gemini 4 Neon</b> <span class='sub'>記録開始 12/14</span><br><b>Gemini 4 Carbon</b> <span class='sub'>記録開始 12/14</span></td><td>調べもの・見守り</td><td><span class='v' style='color:#2e9e5b'>良い</span></td></tr></table>
+<details class="roles aimap fold">
+  <summary><span class="h">AI地図</span><span class="peek">担当表 <span class='v' style='color:#2e9e5b'>●</span> 　Exbrain <span class='v' style='color:#d64545'>●</span> </span></summary>
+  <table class="st"><tr><th>AI</th><th>今のモデル（変わった日）</th><th>担当している役</th><th>調子</th></tr><tr><td data-l='AI'><b>Claude</b></td><td data-l='今のモデル'><b>Fable 5.2</b> <span class='sub'>記録開始 12/14</span><br><b>Opus 5.5</b> <span class='sub'>記録開始 12/14</span><br><b>Sonnet 5.5</b> <span class='sub'>記録開始 12/14</span><br><b>Haiku 5.5</b> <span class='sub'>記録開始 12/14</span></td><td data-l='担当している役'>司令塔・点検</td><td data-l='調子'><span class='v' style='color:#2e9e5b'>良い</span></td></tr><tr><td data-l='AI'><b>ChatGPT / Codex</b></td><td data-l='今のモデル'>Codexの標準：<b>GPT-6.3 Astra</b> <span class='sub'>記録開始 12/14</span><br><b>GPT-6.2 Sol</b> <span class='sub'>記録開始 12/14</span><br><b>GPT-6.1 Terra</b> <span class='sub'>記録開始 12/14</span></td><td data-l='担当している役'>実装・記録係・ブラウザ</td><td data-l='調子'><span class='v' style='color:#e0a400'>注意（声が急増）</span><br><span class='sub'>様子見</span></td></tr><tr><td data-l='AI'><b>Gemini</b></td><td data-l='今のモデル'><b>Gemini 4 Hydrogen</b> <span class='sub'>記録開始 12/14</span><br><b>Gemini 4 Neon</b> <span class='sub'>記録開始 12/14</span><br><b>Gemini 4 Carbon</b> <span class='sub'>記録開始 12/14</span></td><td data-l='担当している役'>調べもの・見守り</td><td data-l='調子'><span class='v' style='color:#e0a400'>注意（声が急増）</span><br><span class='sub'>様子見</span></td></tr></table>
   <p>担当表：<span class='v' style='color:#2e9e5b'>●</span> 担当表どおり</p>
   <p>入れ替え：承認待ちの入れ替え案はなし　／　見張り番のすすめ：なし</p>
   <p>Exbrain：<span class='v' style='color:#d64545'>●</span> 36時間以上、片付けが成功していない<br><span class="sub">最後の片付け：12/14 12:29 成功　／　最後にそろった：12/14 12:29</span></p>
-</section>
-<section class="roles"><h2>役割ごとの担当AIと調子</h2><table><tr><th>役割</th><th>担当（向き）</th><th>担当の調子</th><th>判定</th><th>交代するなら</th></tr><tr><td><b>司令塔</b><br><span class=sub>仕事を受けて各役に振り分ける</span></td><td>Claude Code ○<br><span class="sub">提案：Codex ◎</span></td><td><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td class="v" style="color:#2e9e5b">適任</td><td>—</td></tr><tr><td><b>実装</b><br><span class=sub>スクリプトや仕組みを作る</span></td><td>Codex ◎<br><span class="sub">提案：Claude Code ◎</span></td><td><span class="dot" style="display:inline-block;background:#e0a400"></span> 不満の声が急増</td><td class="v" style="color:#e0a400">注意（様子見）<br><span class=sub>不満の声が急増</span></td><td>Claude Code</td></tr><tr><td><b>点検</b><br><span class=sub>成果物を合格／要修正で採点する</span></td><td>Claude Code ◎<br><span class="sub">提案：Gemini ◎</span></td><td><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td class="v" style="color:#2e9e5b">適任</td><td>—</td></tr><tr><td><b>調べもの</b><br><span class=sub>調べて出典つきで50_知見に残す</span></td><td>Gemini ◎</td><td><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td class="v" style="color:#2e9e5b">適任</td><td>—</td></tr><tr><td><b>記録係</b><br><span class=sub>日報・週次・月次の要約</span></td><td>Codex ◎</td><td><span class="dot" style="display:inline-block;background:#e0a400"></span> 不満の声が急増</td><td class="v" style="color:#e0a400">注意（様子見）<br><span class=sub>不満の声が急増</span></td><td>Gemini</td></tr><tr><td><b>ブラウザ</b><br><span class=sub>Webページを開いて読む・操作する</span></td><td>Codex ◎</td><td><span class="dot" style="display:inline-block;background:#e0a400"></span> 不満の声が急増</td><td class="v" style="color:#e0a400">注意（様子見）<br><span class=sub>不満の声が急増</span></td><td>Claude Code</td></tr><tr><td><b>見守り</b><br><span class=sub>期限や見守りリストの変化を知らせる</span></td><td>Gemini ◎<br><span class="sub">提案：Codex ◎</span></td><td><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td class="v" style="color:#2e9e5b">適任</td><td>—</td></tr></table><p class=sub>向き：◎向いている ○使える △不向き寄り（提案）。担当は config.json の roles で変えられます。</p></section>
+</details>
+<details class="roles fold"><summary><span class="h">役割ごとの担当AIと調子</span><span class="peek">すべて適任</span></summary><table class="st"><tr><th>役割</th><th>担当（向き）</th><th>担当の調子</th><th>判定</th><th>交代するなら</th></tr><tr><td><b>司令塔</b><br><span class=sub>仕事を受けて各役に振り分ける</span></td><td data-l='担当（向き）'>Claude Code ○<br><span class="sub">提案：Codex ◎</span></td><td data-l="担当の調子"><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td data-l="判定" class="v" style="color:#2e9e5b">適任</td><td data-l='交代するなら'>—</td></tr><tr><td><b>実装</b><br><span class=sub>スクリプトや仕組みを作る</span></td><td data-l='担当（向き）'>Codex ◎<br><span class="sub">提案：Claude Code ◎</span></td><td data-l="担当の調子"><span class="dot" style="display:inline-block;background:#e0a400"></span> 不満の声が急増</td><td data-l="判定" class="v" style="color:#e0a400">注意（様子見）<br><span class=sub>不満の声が急増</span></td><td data-l='交代するなら'>Claude Code</td></tr><tr><td><b>点検</b><br><span class=sub>成果物を合格／要修正で採点する</span></td><td data-l='担当（向き）'>Claude Code ◎<br><span class="sub">提案：Gemini ◎</span></td><td data-l="担当の調子"><span class="dot" style="display:inline-block;background:#2e9e5b"></span> 平常</td><td data-l="判定" class="v" style="color:#2e9e5b">適任</td><td data-l='交代するなら'>—</td></tr><tr><td><b>調べもの</b><br><span class=sub>調べて出典つきで50_知見に残す</span></td><td data-l='担当（向き）'>Gemini ◎</td><td data-l="担当の調子"><span class="dot" style="display:inline-block;background:#e0a400"></span> 不満の声が急増</td><td data-l="判定" class="v" style="color:#e0a400">注意（様子見）<br><span class=sub>不満の声が急増</span></td><td data-l='交代するなら'>Claude Code</td></tr><tr><td><b>記録係</b><br><span class=sub>日報・週次・月次の要約</span></td><td data-l='担当（向き）'>Codex ◎</td><td data-l="担当の調子"><span class="dot" style="display:inline-block;background:#e0a400"></span> 不満の声が急増</td><td data-l="判定" class="v" style="color:#e0a400">注意（様子見）<br><span class=sub>不満の声が急増</span></td><td data-l='交代するなら'>Claude Code</td></tr><tr><td><b>ブラウザ</b><br><span class=sub>Webページを開いて読む・操作する</span></td><td data-l='担当（向き）'>Codex ◎</td><td data-l="担当の調子"><span class="dot" style="display:inline-block;background:#e0a400"></span> 不満の声が急増</td><td data-l="判定" class="v" style="color:#e0a400">注意（様子見）<br><span class=sub>不満の声が急増</span></td><td data-l='交代するなら'>Claude Code</td></tr><tr><td><b>見守り</b><br><span class=sub>期限や見守りリストの変化を知らせる</span></td><td data-l='担当（向き）'>Gemini ◎<br><span class="sub">提案：Codex ◎</span></td><td data-l="担当の調子"><span class="dot" style="display:inline-block;background:#e0a400"></span> 不満の声が急増</td><td data-l="判定" class="v" style="color:#e0a400">注意（様子見）<br><span class=sub>不満の声が急増</span></td><td data-l='交代するなら'>Claude Code</td></tr></table><p class=sub>向き：◎向いている ○使える △不向き寄り（提案）。担当は config.json の roles で変えられます。</p></details>
 <div class="grid">
-<section class="card">
-  <h2><span class="dot" style="background:#2e9e5b"></span>Claude Code
-      <span class="lbl" style="color:#2e9e5b">平常</span></h2>
+<details class="card fold">
+  <summary><span class="dot" style="background:#2e9e5b"></span><span class="h">Claude Code</span>
+      <span class="lbl" style="color:#2e9e5b">平常</span></summary>
   <h3>公式の障害（進行中）</h3><ul><li>なし</li></ul>
   
   
   <p>直近7日の公式障害件数：<b>1</b> 件</p>
   <h3>「劣化した」系の声（Hacker News）</h3>
-  <p>24時間 <b>37</b> 件 ／ ふだん1日 21.3 件 → <b>1.74倍</b></p>
-  <div class="spark" title="ふだん比の推移（右が最新）"><svg viewBox="0 0 100 36" preserveAspectRatio="none"><line x1="0" y1="24.7" x2="100" y2="24.7" stroke="#ccc" stroke-dasharray="2"/><polyline fill="none" stroke="#3a6fd8" stroke-width="1.5" points="0.0,13.8 6.7,16.5 13.3,10.6 20.0,21.5 26.7,20.1 33.3,24.2 40.0,25.9 46.7,27.0 53.3,26.9 60.0,26.5 66.7,26.5 73.3,20.8 80.0,17.2 86.7,17.2 93.3,11.5 100.0,16.3"/></svg></div>
-  <h3>「劣化した」系の不具合報告（GitHub・anthropics/claude-code）</h3><p>24時間 <b>0</b> 件 ／ ふだん1日 3.9 件 → <b>0.0倍</b> <small><a href="https://github.com/anthropics/claude-code/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29">報告を見る</a></small></p>
+  <p>24時間 <b>37</b> 件 ／ ふだん1日 21.0 件 → <b>1.76倍</b></p>
+  <div class="spark" title="ふだん比の推移（右が最新）"><svg viewBox="0 0 100 36" preserveAspectRatio="none"><line x1="0" y1="24.7" x2="100" y2="24.7" stroke="#ccc" stroke-dasharray="2"/><polyline fill="none" stroke="#3a6fd8" stroke-width="1.5" points="0.0,13.8 6.2,16.5 12.5,10.6 18.8,21.5 25.0,20.1 31.2,24.2 37.5,25.9 43.8,27.0 50.0,26.9 56.2,26.5 62.5,26.5 68.8,20.8 75.0,17.2 81.2,17.2 87.5,11.5 93.8,16.3 100.0,16.1"/></svg></div>
+  <h3>「劣化した」系の不具合報告（GitHub・anthropics/claude-code）</h3><p>24時間 <b>3</b> 件 ／ ふだん1日 4.1 件 → <b>0.72倍</b> <small><a href="https://github.com/anthropics/claude-code/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29">報告を見る</a></small></p>
   
   <p class="links"><a href="https://status.claude.com/">公式ステータス</a> ・ <a href="https://marginlab.ai/trackers/claude-code/">性能の実測（MarginLab・Claude Code）</a> ・ <a href="https://ai-nerfs.com/">利用者の声（AI Nerf Tracker）</a></p>
-</section>
-<section class="card">
-  <h2><span class="dot" style="background:#e0a400"></span>Codex
-      <span class="lbl" style="color:#e0a400">不満の声が急増</span></h2>
+</details>
+<details class="card fold">
+  <summary><span class="dot" style="background:#e0a400"></span><span class="h">Codex</span>
+      <span class="lbl" style="color:#e0a400">不満の声が急増</span></summary>
   <h3>公式の障害（進行中）</h3><ul><li>なし</li></ul>
   <h3>直近の解決済み</h3><ul><li><a href="https://status.openai.com//incidents/01M9VJT5YX934SDTK57YZT3N62">Elevated error rates across ChatGPT, Codex</a> <small>12/15 10:43 解決済み</small></li><li><a href="https://status.openai.com//incidents/01M9RNR3B60NGC52DM88NQ673R">Elevated error rates in ChatGPT, Codex</a> <small>12/15 02:27 解決済み</small></li></ul>
   
   <p>直近7日の公式障害件数：<b>4</b> 件</p>
   <h3>「劣化した」系の声（Hacker News）</h3>
-  <p>24時間 <b>95</b> 件 ／ ふだん1日 44.7 件 → <b>2.12倍</b></p>
-  <div class="spark" title="ふだん比の推移（右が最新）"><svg viewBox="0 0 100 36" preserveAspectRatio="none"><line x1="0" y1="24.7" x2="100" y2="24.7" stroke="#ccc" stroke-dasharray="2"/><polyline fill="none" stroke="#3a6fd8" stroke-width="1.5" points="0.0,24.9 6.7,18.7 13.3,18.7 20.0,24.8 26.7,20.7 33.3,23.3 40.0,17.4 46.7,17.5 53.3,17.4 60.0,17.3 66.7,16.8 73.3,11.0 80.0,12.4 86.7,12.4 93.3,11.6 100.0,12.0"/></svg></div>
+  <p>24時間 <b>92</b> 件 ／ ふだん1日 45.1 件 → <b>2.04倍</b></p>
+  <div class="spark" title="ふだん比の推移（右が最新）"><svg viewBox="0 0 100 36" preserveAspectRatio="none"><line x1="0" y1="24.7" x2="100" y2="24.7" stroke="#ccc" stroke-dasharray="2"/><polyline fill="none" stroke="#3a6fd8" stroke-width="1.5" points="0.0,24.9 6.2,18.7 12.5,18.7 18.8,24.8 25.0,20.7 31.2,23.3 37.5,17.4 43.8,17.5 50.0,17.4 56.2,17.3 62.5,16.8 68.8,11.0 75.0,12.4 81.2,12.4 87.5,11.6 93.8,12.0 100.0,12.9"/></svg></div>
   <h3>「劣化した」系の不具合報告（GitHub・openai/codex）</h3><p>24時間 <b>0</b> 件 ／ ふだん1日 0.4 件 → <b>0.0倍</b> <small><a href="https://github.com/openai/codex/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29">報告を見る</a></small></p>
   
   <p class="links"><a href="https://status.openai.com/">公式ステータス</a> ・ <a href="https://marginlab.ai/trackers/codex">性能の実測（MarginLab・Codex）</a> ・ <a href="https://ai-nerfs.com/">利用者の声（AI Nerf Tracker）</a></p>
-</section>
-<section class="card">
-  <h2><span class="dot" style="background:#2e9e5b"></span>Gemini
-      <span class="lbl" style="color:#2e9e5b">平常</span></h2>
+</details>
+<details class="card fold">
+  <summary><span class="dot" style="background:#e0a400"></span><span class="h">Gemini</span>
+      <span class="lbl" style="color:#e0a400">不満の声が急増</span></summary>
   <h3>公式の障害（進行中）</h3><ul><li>なし</li></ul>
   
   
   <p>直近7日の公式障害件数：<b>0</b> 件</p>
   <h3>「劣化した」系の声（Hacker News）</h3>
-  <p>24時間 <b>10</b> 件 ／ ふだん1日 5.7 件 → <b>1.75倍</b></p>
-  <div class="spark" title="ふだん比の推移（右が最新）"><svg viewBox="0 0 100 36" preserveAspectRatio="none"><line x1="0" y1="24.7" x2="100" y2="24.7" stroke="#ccc" stroke-dasharray="2"/><polyline fill="none" stroke="#3a6fd8" stroke-width="1.5" points="0.0,11.9 6.7,9.6 13.3,14.8 20.0,29.9 26.7,27.2 33.3,23.2 40.0,22.7 46.7,22.7 53.3,22.7 60.0,22.7 66.7,22.7 73.3,20.7 80.0,12.2 86.7,12.2 93.3,16.2 100.0,16.2"/></svg></div>
+  <p>24時間 <b>10</b> 件 ／ ふだん1日 4.6 件 → <b>2.19倍</b></p>
+  <div class="spark" title="ふだん比の推移（右が最新）"><svg viewBox="0 0 100 36" preserveAspectRatio="none"><line x1="0" y1="24.7" x2="100" y2="24.7" stroke="#ccc" stroke-dasharray="2"/><polyline fill="none" stroke="#3a6fd8" stroke-width="1.5" points="0.0,11.9 6.2,9.6 12.5,14.8 18.8,29.9 25.0,27.2 31.2,23.2 37.5,22.7 43.8,22.7 50.0,22.7 56.2,22.7 62.5,22.7 68.8,20.7 75.0,12.2 81.2,12.2 87.5,16.2 93.8,16.2 100.0,11.2"/></svg></div>
   <h3>「劣化した」系の不具合報告（GitHub・google-gemini/gemini-cli）</h3><p>24時間 <b>0</b> 件 ／ ふだん1日 0.0 件 → <b>—</b> <small><a href="https://github.com/google-gemini/gemini-cli/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29">報告を見る</a></small></p>
   
   <p class="links"><a href="https://aistudio.google.com/status">公式ステータス</a> ・ <a href="https://marginlab.ai/trackers/antigravity">性能の実測（MarginLab・Antigravity/Gemini）</a> ・ <a href="https://ai-nerfs.com/">利用者の声（AI Nerf Tracker）</a> ・ <a href="https://aistupidlevel.info/ai-degradation-tracker">多モデルの劣化計測（AI Stupid Level）</a></p>
-</section></div>
+</details></div>
 <p class="note">赤＝公式が障害を出している／橙＝性能の実測で劣化／黄＝「劣化した」系の書き込み（Hacker News・GitHubの不具合報告、設定していればXも）がふだんの2倍以上／緑＝平常。
-書き込み数は体感の目安で、性能を測ったものではありません。性能の実測はMarginLabなどのリンク先を見てください。</p>
+書き込み数は体感の目安で、性能を測ったものではありません。性能の実測はMarginLabなどのリンク先を見てください。
+見出しを押すと詳しい中身が開きます（パソコンなど広い画面では最初から開いています）。</p>
+<script>if(innerWidth>700)document.querySelectorAll("details.fold").forEach(function(d){d.open=true})</script>
 </body></html>
