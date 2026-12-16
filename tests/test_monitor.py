@@ -3,6 +3,7 @@ import json
 import shutil
 import sys
 import tempfile
+import urllib.parse
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -52,8 +53,24 @@ S = {  # シナリオごとに差し替える「相手側のデータ」
     "marginlab": "<div>Status</div><span>Nominal</span>",
     "spike": "",
     "xspike": "",
+    "ghspike": "",
 }
 x_queries = []
+gh_queries = []
+
+
+def gh_search(url):
+    """GitHubの検索の答え。ふだんは7日で7件（1日1件）。急増中は直近24時間に6件足す"""
+    q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["q"][0]
+    gh_queries.append(q)
+    assert q.startswith("repo:") and "is:issue" in q and "in:title" in q
+    items = [{"number": n, "created_at": iso(now - timedelta(days=n % 7, hours=30))} for n in range(7)]
+    if "nerfed" in q:                                   # 2組目の言葉で同じ報告が出ても1件と数える
+        if S["ghspike"] and S["ghspike"] in q:
+            items += [{"number": 100 + n, "created_at": iso(now - timedelta(hours=2))} for n in range(6)]
+    else:
+        items = items[:3]
+    return json.dumps({"total_count": len(items), "items": items})
 
 
 def x_counts(spike):
@@ -81,6 +98,8 @@ def fake_fetch(url, timeout=20, headers=None):
         return S["google"]
     if "marginlab.ai" in url:
         return S["marginlab"] if "codex" in url else "<span>Nominal</span>"
+    if "api.github.com/search/issues" in url:
+        return gh_search(url)
     if "hn.algolia.com" in url:
         since = int(url.split("created_at_i%3E")[1].split("&")[0])
         is_day = since > (now - timedelta(days=2)).timestamp()
@@ -118,6 +137,8 @@ assert st["codex"]["overall"] == "green"                                     # C
 assert [i["id"] for i in st["codex"]["official"]["recent"]] == ["b2"]
 assert [i["id"] for i in st["gemini"]["official"]["ongoing"]] == ["g1"]      # BigQueryは拾わない
 assert st["codex"]["buzz"]["ratio"] == 1.0                                   # 4語×1件 ÷ (4語×7件/7)
+assert st["codex"]["gh"]["day"] == 0 and st["codex"]["gh"]["avg"] == 1.0     # 2組で重なった報告は1件
+assert any("repo:openai/codex " in q for q in gh_queries) and any("google-gemini/gemini-cli" in q for q in gh_queries)
 assert st["codex"]["measured"]["label"] == "normal"
 assert any("Claude Code：公式に障害発生" in m for m in sent) and any("Gemini：公式に障害発生" in m for m in sent)
 # 役割：司令塔（Codex）は平常で適任。点検（Claude Code）は障害中で、代わりのGeminiも障害中
@@ -130,6 +151,7 @@ S["claude"] = S["claude"].replace("Investigating&lt;/strong&gt; - looking", "Res
 S["marginlab"] = "<span>Degradation detected</span>"
 S["spike"] = "gemini"
 S["xspike"] = "codex"
+S["ghspike"] = "google-gemini/gemini-cli"
 st = run()
 print("\n".join(sent))
 assert any("Claude Code：障害が解決" in m for m in sent)
@@ -137,6 +159,9 @@ assert any("Codex：性能の実測で劣化を検知" in m for m in sent) and s
 assert any("Gemini：『劣化した』系の書き込みがふだんの" in m for m in sent)
 assert any("Codex：Xで『劣化した』系の投稿がふだんの5.0倍（24時間で120件、ふだん1日24.0件）" in m for m in sent)
 assert st["claude_code"]["x"]["ratio"] == 1.0
+assert any("Gemini：GitHubで『劣化した』系の不具合報告がふだんの" in m and "24時間で6件" in m for m in sent)
+ok = {"ok": True, "ongoing": []}
+assert monitor.overall(ok, {"ok": True}, None, None, {"level": "high"}) == "yellow"  # GitHubだけ急増でも黄
 assert any("%E5%8A%A3%E5%8C%96" in u for u in x_queries)                # 日本語「劣化」も検索している
 # 役割：Codexが劣化 → 司令塔はClaude Codeへの交代を提案。点検（Claude Code）は回復
 assert roles["司令塔"]["verdict"] == "swap" and roles["司令塔"]["backup"] == "claude_code"
@@ -148,6 +173,7 @@ assert any("点検（Claude Code）：調子が戻った" in m for m in sent)
 S["marginlab"] = "<span>Nominal</span>"
 S["spike"] = ""
 S["xspike"] = ""
+S["ghspike"] = ""
 st = run()
 print("\n".join(sent))
 assert any("Codex：性能の実測が平常に戻った" in m for m in sent)
@@ -157,6 +183,8 @@ assert any(m.startswith("✅ 司令塔・実装") and "調子が戻った" in m 
 page = (work / "docs" / "index.html").read_text(encoding="utf-8")
 assert page.count('class="card"') == 3 and "役割ごとの担当AIと調子" in page
 assert "（X・日本語含む）" in page
+assert any("Gemini：GitHubの『劣化した』系の不具合報告がふだんの量に戻った" in m for m in sent)
+assert "不具合報告（GitHub・openai/codex）" in page and "報告を見る" in page
 
 # キーが無ければXには問い合わせない（お金がかからない）
 del os.environ["X_BEARER_TOKEN"]

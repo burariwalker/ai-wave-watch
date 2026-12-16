@@ -12,6 +12,7 @@
       "buzz_terms": [
         "claude"
       ],
+      "github_repo": "anthropics/claude-code",
       "x_terms": [
         "claude",
         "claude code",
@@ -36,6 +37,7 @@
       "buzz_terms": [
         "codex"
       ],
+      "github_repo": "openai/codex",
       "x_terms": [
         "codex"
       ],
@@ -58,6 +60,7 @@
       "buzz_terms": [
         "gemini"
       ],
+      "github_repo": "google-gemini/gemini-cli",
       "x_terms": [
         "gemini",
         "antigravity",
@@ -82,6 +85,25 @@
   ],
   "buzz_alert_ratio": 2.0,
   "buzz_alert_min_count": 5,
+  "gh_issues": {
+    "_説明": "github_repo（各製品の公開リポジトリ）に立った不具合報告のうち、題名にこの言葉がある件数を数える。1組に5語まで。",
+    "words": [
+      [
+        "degraded",
+        "dumber",
+        "nerfed",
+        "worse",
+        "lazy"
+      ],
+      [
+        "quality",
+        "stupid",
+        "dumb",
+        "model behavior"
+      ]
+    ],
+    "alert_min_count": 5
+  },
   "incident_recent_hours": 48,
   "measured_interval_hours": 6,
   "_役割の説明": "roles は司令塔AIの役割ごとの担当。assigned＝今の担当（orchestrator-kit の記録どおり）、suggested＝提案の担当、fit＝各AIの向き不向き（◎向いている／○使える／△不向き寄り、提案）、backups＝調子が悪いときの交代候補（上から順）。must_differ_from に書いた役割と同じAIにはしない。担当を変えたら assigned を書き換えるだけでよい。",

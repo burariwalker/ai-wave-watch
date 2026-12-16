@@ -1,6 +1,6 @@
 # 生成AIの波 見張り番（最小試作）
 
-Claude Code / Codex / Gemini の「公式の障害」「性能の実測（任意）」「劣化した、という声の量（Hacker News、任意でX）」を毎朝1回見て、
+Claude Code / Codex / Gemini の「公式の障害」「性能の実測（任意）」「劣化した、という声の量（Hacker News・GitHubの不具合報告、任意でX）」を毎朝1回見て、
 ダッシュボード（docs/index.html）を更新し、劣化・回復などの変化があった日だけメールで知らせます。
 司令塔AIの役割（司令塔・実装・点検・調べもの・記録係・ブラウザ・見守り）ごとに、担当AIが今ふさわしいかと交代候補も出します。
 
@@ -9,6 +9,8 @@ Claude Code / Codex / Gemini の「公式の障害」「性能の実測（任意
 - config.json … 見張る対象、通知の基準、役割ごとの担当（roles の assigned を書き換えれば担当が変わる）
 - .github/workflows/watch.yml … GitHubで毎朝1回動かす設定
 - tests/ … ネット無しで動作確認するテスト
+
+GitHubの不具合報告は、各製品の公開リポジトリ（anthropics/claude-code・openai/codex・google-gemini/gemini-cli）で、題名に「degraded / worse / quality」などがある報告の数を数えます（鍵の登録は不要）。言葉は config.json の gh_issues で変えられます。
 
 Xの声も数えるときは、GitHubの Secrets に X_BEARER_TOKEN を登録（X APIは有料・従量制。1日1回、3製品で1日3回だけ問い合わせる）。
 

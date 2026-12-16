@@ -6,6 +6,7 @@
   2. Hacker Newsの無料検索APIで「nerfed / degraded / worse」などの声の量を数え、
      直近24時間がふだん（直近7日の1日平均）の何倍かを出す
      X（旧Twitter）も、キー（X_BEARER_TOKEN）を登録したときだけ、1日1回数える（日本語の声も入る）
+     GitHubの不具合報告（各製品の公開リポジトリのIssue）も、題名に「劣化した」系の言葉がある件数を同じように比べる
   3. 前回からの「変化」だけを通知（GitHubのお知らせ＝メール。ほかに ntfy / Discord / LINE も設定すれば使える）
   4. docs/index.html（ダッシュボード）と docs/data.json を書き出す
   5. 一番上に「AI地図」（今のモデル・担当表・入れ替え案・Exbrainの片付け）を出す（aimap.py）
@@ -34,6 +35,7 @@ BASE = Path(__file__).resolve().parent
 JST = timezone(timedelta(hours=9))
 UA = "ai-wave-watch/0.1 (personal monitor)"
 HN_API = "https://hn.algolia.com/api/v1/search_by_date"
+GH_SEARCH_API = "https://api.github.com/search/issues"  # 無料。鍵なしでも動く（GitHub Actionsでは自動の鍵で回数に余裕）
 X_COUNTS_API = "https://api.x.com/2/tweets/counts/recent"  # 直近7日の投稿数（有料：1回 約0.005ドル）
 
 # 障害の状態を表す言葉。説明文の中で「先に出てきた方」を今の状態とみなす
@@ -172,6 +174,52 @@ def check_buzz(p, cfg, now):
     return {"ok": True, "day": day, "avg": round(avg, 1), "ratio": ratio, "level": level}
 
 
+def gh_issue_query(repo, words, since):
+    """GitHubの検索式。例：repo:openai/codex is:issue created:>=… in:title degraded OR worse OR …"""
+    ws = " OR ".join(f'"{w}"' if " " in w else w for w in words)
+    return f"repo:{repo} is:issue created:>={since} in:title {ws}"
+
+
+def check_gh_issues(p, cfg, now):
+    """製品の公開リポジトリに、題名に「劣化した」系の言葉がある不具合報告が何件立ったか。
+    直近7日分を取ってきて、24時間分と、7日分÷7（ふだんの1日量）を比べる。
+    GitHubの検索は1回に「OR」を4つまでしか使えないので、言葉を組に分けて問い合わせ、同じ報告は1件と数える"""
+    g, repo = cfg.get("gh_issues"), p.get("github_repo")
+    if not g or not repo:
+        return {"enabled": False}
+    token = os.getenv("GITHUB_TOKEN")
+    headers = {"Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    since = (now - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    t24 = now - timedelta(hours=24)
+    seen, overflow = {}, 0
+    for words in g["words"]:
+        q = urllib.parse.urlencode({"q": gh_issue_query(repo, words, since),
+                                    "sort": "created", "order": "desc", "per_page": 100})
+        text = fetch(f"{GH_SEARCH_API}?{q}", headers=headers)
+        try:
+            data = json.loads(text)
+            items = data["items"]
+        except Exception:  # noqa: BLE001
+            return {"enabled": True, "ok": False, "repo": repo}
+        for it in items:
+            seen[it["number"]] = it["created_at"]
+        overflow += max(0, int(data.get("total_count", 0)) - len(items))  # 100件を超えた分（めったにない）
+        time.sleep(2.5 if token else 7)  # 検索は1分あたりの回数に上限がある
+    day = sum(1 for c in seen.values() if datetime.fromisoformat(c.replace("Z", "+00:00")) >= t24)
+    week = len(seen) + overflow
+    avg = week / 7
+    ratio = round(day / avg, 2) if avg > 0 else (None if day == 0 else 9.99)
+    level = "high" if (ratio and ratio >= cfg["buzz_alert_ratio"]
+                       and day >= g.get("alert_min_count", 5)) else "normal"
+    allw = " OR ".join(f'"{w}"' if " " in w else w for ws in g["words"] for w in ws)
+    url = f"https://github.com/{repo}/issues?" + urllib.parse.urlencode(
+        {"q": f"is:issue sort:created-desc in:title ({allw})"})  # 画面で報告を見るためのリンク
+    return {"enabled": True, "ok": True, "repo": repo, "day": day, "avg": round(avg, 1),
+            "ratio": ratio, "level": level, "url": url}
+
+
 def x_query(p, cfg):
     """X用の検索式。例：(claude OR "claude code") (nerfed OR 劣化 OR ...) -is:retweet"""
     terms = " OR ".join(f'"{t}"' if " " in t else t for t in p.get("x_terms", p["buzz_terms"]))
@@ -235,12 +283,13 @@ def check_measured(p, cfg, now, prev):
 
 
 # ---------- 判定・通知 ----------
-def overall(official, buzz, measured=None, xbuzz=None):
+def overall(official, buzz, measured=None, xbuzz=None, ghbuzz=None):
     if official["ongoing"]:
         return "red"
     if (measured or {}).get("label") == "degraded":
         return "orange"
-    if buzz.get("level") == "high" or (xbuzz or {}).get("level") == "high":
+    if (buzz.get("level") == "high" or (xbuzz or {}).get("level") == "high"
+            or (ghbuzz or {}).get("level") == "high"):
         return "yellow"
     if not official["ok"] or not buzz.get("ok"):
         return "gray"
@@ -273,6 +322,12 @@ def diff_events(prev, cur):
                         f"（24時間で{c['x']['day']}件、ふだん1日{c['x']['avg']}件）")
         if px == "high" and cx == "normal":
             msgs.append(f"🟢 {name}：Xの『劣化した』系の投稿がふだんの量に戻った")
+        pg, cg = p.get("gh", {}).get("level"), c.get("gh", {}).get("level")
+        if cg == "high" and pg != "high":
+            msgs.append(f"🟡 {name}：GitHubで『劣化した』系の不具合報告がふだんの{c['gh']['ratio']}倍"
+                        f"（24時間で{c['gh']['day']}件、ふだん1日{c['gh']['avg']}件）")
+        if pg == "high" and cg == "normal":
+            msgs.append(f"🟢 {name}：GitHubの『劣化した』系の不具合報告がふだんの量に戻った")
         pm = p.get("measured", {}).get("label")
         cm = c.get("measured", {}).get("label")
         if cm == "degraded" and pm != "degraded":
@@ -447,6 +502,7 @@ def render_html(cur, history, now, roles=None, am=None):
   <h3>「劣化した」系の声（Hacker News）</h3>
   <p>24時間 <b>{b.get('day', '—')}</b> 件 ／ ふだん1日 {b.get('avg', '—')} 件 → <b>{ratio}</b></p>
   <div class="spark" title="ふだん比の推移（右が最新）">{spark}</div>
+  {gh_html(c.get("gh", {}))}
   {x_html(c.get("x", {}))}
   <p class="links"><a href="{html.escape(c['status_page'])}">公式ステータス</a> ・ {links}</p>
 </section>""")
@@ -471,7 +527,7 @@ p{{font-size:14px;margin:6px 0}} .links{{font-size:12px}} small{{color:#888}}
 {aimap.render(am, html.escape)}
 {roles_html(roles or [])}
 <div class="grid">{''.join(cards)}</div>
-<p class="note">赤＝公式が障害を出している／橙＝性能の実測で劣化／黄＝「劣化した」系の書き込み（Hacker News、設定していればXも）がふだんの2倍以上／緑＝平常。
+<p class="note">赤＝公式が障害を出している／橙＝性能の実測で劣化／黄＝「劣化した」系の書き込み（Hacker News・GitHubの不具合報告、設定していればXも）がふだんの2倍以上／緑＝平常。
 書き込み数は体感の目安で、性能を測ったものではありません。性能の実測はMarginLabなどのリンク先を見てください。</p>
 </body></html>"""
 
@@ -515,6 +571,17 @@ def measured_html(m):
 
 
 
+def gh_html(g):
+    if not g.get("enabled"):
+        return ""
+    head = f'<h3>「劣化した」系の不具合報告（GitHub・{html.escape(g.get("repo", ""))}）</h3>'
+    if not g.get("ok"):
+        return head + "<p>取得できず</p>"
+    r = "—" if g.get("ratio") is None else f'{g["ratio"]}倍'
+    return (head + f'<p>24時間 <b>{g["day"]}</b> 件 ／ ふだん1日 {g["avg"]} 件 → <b>{r}</b>'
+            f' <small><a href="{html.escape(g["url"])}">報告を見る</a></small></p>')
+
+
 def x_html(x):
     if not x.get("enabled"):
         return ""
@@ -554,10 +621,11 @@ def main():
         buzz = check_buzz(p, cfg, now)
         measured = check_measured(p, cfg, now, prev.get(p["key"], {}))
         xbuzz = check_x(p, cfg, now, prev.get(p["key"], {}))
+        ghbuzz = check_gh_issues(p, cfg, now)
         cur[p["key"]] = {"name": p["name"], "status_page": p["status_page"],
                          "links": p.get("links", {}), "official": official,
-                         "buzz": buzz, "measured": measured, "x": xbuzz,
-                         "overall": overall(official, buzz, measured, xbuzz)}
+                         "buzz": buzz, "measured": measured, "x": xbuzz, "gh": ghbuzz,
+                         "overall": overall(official, buzz, measured, xbuzz, ghbuzz)}
 
     # AI地図：Exbrain（非公開）の担当表と片付けの状態を読み、担当は担当表にそろえる
     ex = aimap.check_exbrain(cfg, cfg.get("roles", []), now)
