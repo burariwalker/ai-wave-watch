@@ -15,10 +15,10 @@
    },
    "buzz": {
     "ok": true,
-    "day": 34,
-    "avg": 20.4,
-    "ratio": 1.66,
-    "level": "normal"
+    "day": 37,
+    "avg": 17.1,
+    "ratio": 2.16,
+    "level": "high"
    },
    "measured": {
     "enabled": false
@@ -26,7 +26,7 @@
    "x": {
     "enabled": false
    },
-   "overall": "green"
+   "overall": "yellow"
   },
   "codex": {
    "name": "Codex",
@@ -58,9 +58,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 89,
-    "avg": 42.9,
-    "ratio": 2.08,
+    "day": 96,
+    "avg": 44.7,
+    "ratio": 2.15,
     "level": "high"
    },
    "measured": {
@@ -87,10 +87,10 @@
    },
    "buzz": {
     "ok": true,
-    "day": 12,
+    "day": 10,
     "avg": 5.7,
-    "ratio": 2.1,
-    "level": "high"
+    "ratio": 1.75,
+    "level": "normal"
    },
    "measured": {
     "enabled": false
@@ -98,7 +98,7 @@
    "x": {
     "enabled": false
    },
-   "overall": "yellow"
+   "overall": "green"
   }
  },
  "roles": [
@@ -108,11 +108,11 @@
    "assigned": "claude_code",
    "assigned_name": "Claude Code",
    "fit": "○",
-   "light": "green",
-   "verdict": "ok",
-   "why": "平常",
-   "backup": null,
-   "backup_name": null,
+   "light": "yellow",
+   "verdict": "watch",
+   "why": "不満の声が急増",
+   "backup": "gemini",
+   "backup_name": "Gemini",
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -126,8 +126,8 @@
    "light": "yellow",
    "verdict": "watch",
    "why": "不満の声が急増",
-   "backup": "claude_code",
-   "backup_name": "Claude Code",
+   "backup": "gemini",
+   "backup_name": "Gemini",
    "suggested": "claude_code",
    "suggested_name": "Claude Code",
    "suggested_fit": "◎"
@@ -138,11 +138,11 @@
    "assigned": "claude_code",
    "assigned_name": "Claude Code",
    "fit": "◎",
-   "light": "green",
-   "verdict": "ok",
-   "why": "平常",
-   "backup": null,
-   "backup_name": null,
+   "light": "yellow",
+   "verdict": "watch",
+   "why": "不満の声が急増",
+   "backup": "gemini",
+   "backup_name": "Gemini",
    "suggested": "gemini",
    "suggested_name": "Gemini",
    "suggested_fit": "◎"
@@ -153,11 +153,11 @@
    "assigned": "gemini",
    "assigned_name": "Gemini",
    "fit": "◎",
-   "light": "yellow",
-   "verdict": "watch",
-   "why": "不満の声が急増",
-   "backup": "claude_code",
-   "backup_name": "Claude Code",
+   "light": "green",
+   "verdict": "ok",
+   "why": "平常",
+   "backup": null,
+   "backup_name": null,
    "suggested": "gemini",
    "suggested_name": "Gemini",
    "suggested_fit": "◎"
@@ -171,8 +171,8 @@
    "light": "yellow",
    "verdict": "watch",
    "why": "不満の声が急増",
-   "backup": "claude_code",
-   "backup_name": "Claude Code",
+   "backup": "gemini",
+   "backup_name": "Gemini",
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -198,11 +198,11 @@
    "assigned": "gemini",
    "assigned_name": "Gemini",
    "fit": "◎",
-   "light": "yellow",
-   "verdict": "watch",
-   "why": "不満の声が急増",
-   "backup": "claude_code",
-   "backup_name": "Claude Code",
+   "light": "green",
+   "verdict": "ok",
+   "why": "平常",
+   "backup": null,
+   "backup_name": null,
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -292,6 +292,12 @@
    "claude_code": 1.66,
    "codex": 2.08,
    "gemini": 2.1
+  },
+  {
+   "t": "2026-12-16T03:13:11.558568+00:00",
+   "claude_code": 2.16,
+   "codex": 2.15,
+   "gemini": 1.75
   }
  ],
  "aimap": {

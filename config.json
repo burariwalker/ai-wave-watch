@@ -1,5 +1,5 @@
 {
-  "notify_test": true,
+  "notify_test": false,
   "_説明": "見張る対象の設定。増やしたいときはここに足すだけ。measured.enabled を true にすると性能の実測（MarginLab）も6時間おきに読みに行く（MarginLabの利用条件を確認してから）。",
   "products": [
     {
