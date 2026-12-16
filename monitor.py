@@ -398,7 +398,8 @@ def notify(msgs, dry_run=False):
         req = urllib.request.Request(
             f"https://api.github.com/repos/{repo}/issues",
             data=json.dumps({"title": f"AIの波 見張り番：{today} の変化（{len(msgs)}件）",
-                             "body": body + f"\n\nダッシュボード：https://{owner}.github.io/{name}/docs/",
+                             "body": f"@{owner} 見張り番からのお知らせです。\n\n" + body
+                                     + f"\n\nダッシュボード：https://{owner}.github.io/{name}/docs/",
                              "assignees": [owner]}).encode(),   # 持ち主を担当にすると、確実にメールが届く
             headers={"Authorization": f"Bearer {gh_token}", "Accept": "application/vnd.github+json"})
         sent |= _send(req)
@@ -580,8 +581,15 @@ def main():
         models, model_events, checked = am_prev.get("models", {}), [], last
     am = aimap.build(cfg, cur, roles, ex, models, aligned, now)
 
-    notify(diff_events(prev, cur) + diff_roles(state.get("roles"), roles) + model_events
-           + aimap.diff_exbrain(am_prev.get("exbrain"), am["exbrain"]), dry_run)
+    msgs = (diff_events(prev, cur) + diff_roles(state.get("roles"), roles) + model_events
+            + aimap.diff_exbrain(am_prev.get("exbrain"), am["exbrain"]))
+    if cfg.get("notify_test"):   # 通知が届くかの確認用。1回送ったら自動で false に戻す
+        msgs = ["🧪 テスト：見張り番のお知らせメールが届くかの確認です。返事はいりません。"] + msgs
+        if not dry_run:
+            raw = json.loads((BASE / "config.json").read_text(encoding="utf-8"))
+            raw["notify_test"] = False
+            (BASE / "config.json").write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    notify(msgs, dry_run)
 
     history.append({"t": now.isoformat(), **{k: v["buzz"].get("ratio") for k, v in cur.items()}})
     history = history[-1000:]  # 記録は最新1000回分まで残す
