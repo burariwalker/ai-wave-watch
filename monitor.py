@@ -492,9 +492,9 @@ def render_html(cur, history, now, roles=None, am=None):
         links = " ・ ".join(f'<a href="{html.escape(u)}">{html.escape(t)}</a>'
                             for t, u in c["links"].items())
         cards.append(f"""
-<section class="card">
-  <h2><span class="dot" style="background:{color}"></span>{html.escape(c['name'])}
-      <span class="lbl" style="color:{color}">{label}</span></h2>
+<details class="card fold">
+  <summary><span class="dot" style="background:{color}"></span><span class="h">{html.escape(c['name'])}</span>
+      <span class="lbl" style="color:{color}">{label}</span></summary>
   <h3>公式の障害（進行中）</h3><ul>{inc}</ul>
   {'<h3>直近の解決済み</h3><ul>' + rec + '</ul>' if rec else ''}
   {measured_html(c.get("measured", {}))}
@@ -505,7 +505,7 @@ def render_html(cur, history, now, roles=None, am=None):
   {gh_html(c.get("gh", {}))}
   {x_html(c.get("x", {}))}
   <p class="links"><a href="{html.escape(c['status_page'])}">公式ステータス</a> ・ {links}</p>
-</section>""")
+</details>""")
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>生成AIの波 見張り番</title><style>
@@ -518,18 +518,73 @@ h2{{font-size:17px;margin:0 0 8px;display:flex;align-items:center;gap:8px}}
 h3{{font-size:13px;color:#555;margin:10px 0 4px}} ul{{margin:0;padding-left:18px;font-size:14px}}
 p{{font-size:14px;margin:6px 0}} .links{{font-size:12px}} small{{color:#888}}
 .spark svg{{width:100%;height:36px}}
+summary{{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700}}
+summary::-webkit-details-marker{{display:none}} summary::after{{content:"▸";color:#999;font-size:14px}}
+details[open]>summary::after{{content:"▾"}} details[open]>summary{{margin-bottom:8px}}
+.peek{{margin-left:auto;font-size:12px;font-weight:400;color:#666}}
+.now{{background:#fff;border-radius:10px;padding:10px 14px;box-shadow:0 1px 3px #0001;margin-bottom:12px}}
+.now .row{{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eee}}
+.now .row:last-of-type{{border-bottom:none}} .now .big{{width:22px;height:22px;border-radius:50%;flex:none}}
+.now .nm{{font-size:18px;font-weight:700}} .now .st{{font-size:15px;font-weight:700}} .now .why{{font-size:13px;color:#555}}
+.now .foot{{font-size:13px;color:#444;border-top:1px solid #eee;padding-top:8px;margin:4px 0 0}}
 .roles{{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px #0001;margin-bottom:12px;overflow-x:auto}}
 .roles table{{border-collapse:collapse;width:100%;font-size:14px}} .roles th,.roles td{{text-align:left;padding:6px 8px;border-bottom:1px solid #eee;white-space:nowrap}}
-.roles th{{color:#555;font-weight:600;font-size:12px}} .v{{font-weight:700}} .sub{{color:#888;font-size:12px}} .note{{font-size:12px;color:#666;margin-top:12px}}
+.roles th{{color:#555;font-weight:600;font-size:12px}}
+@media (max-width:640px){{body{{padding:10px}} .roles table.st,.roles table.st tbody,.roles table.st tr,.roles table.st td{{display:block;width:auto}}
+ .roles table.st tr:first-child{{display:none}} .roles table.st tr{{border-bottom:1px solid #ddd;padding:6px 0}}
+ .roles table.st td{{border:none;padding:2px 0;white-space:normal}}
+ .roles table.st td[data-l]::before{{content:attr(data-l) "：";color:#888;font-size:12px}}
+ .roles table.st td:first-child::before{{content:none}}}} .v{{font-weight:700}} .sub{{color:#888;font-size:12px}} .note{{font-size:12px;color:#666;margin-top:12px}}
 </style></head><body>
 <h1>生成AIの波 見張り番</h1>
 <div class="upd">最終更新 {now.astimezone(JST).strftime('%Y-%m-%d %H:%M')}（日本時間）</div>
+{now_html(cur, roles or [])}
 {aimap.render(am, html.escape)}
 {roles_html(roles or [])}
 <div class="grid">{''.join(cards)}</div>
 <p class="note">赤＝公式が障害を出している／橙＝性能の実測で劣化／黄＝「劣化した」系の書き込み（Hacker News・GitHubの不具合報告、設定していればXも）がふだんの2倍以上／緑＝平常。
-書き込み数は体感の目安で、性能を測ったものではありません。性能の実測はMarginLabなどのリンク先を見てください。</p>
+書き込み数は体感の目安で、性能を測ったものではありません。性能の実測はMarginLabなどのリンク先を見てください。
+見出しを押すと詳しい中身が開きます（パソコンなど広い画面では最初から開いています）。</p>
+<script>if(innerWidth>700)document.querySelectorAll("details.fold").forEach(function(d){{d.open=true}})</script>
 </body></html>"""
+
+
+def why_line(c):
+    """いちばん上の要約に出す「一言」"""
+    o, m = c["official"], c.get("measured", {})
+    if o["ongoing"]:
+        n = len(o["ongoing"])
+        return f"公式に障害：{o['ongoing'][0]['title']}" + (f"（ほか{n - 1}件）" if n > 1 else "")
+    if m.get("label") == "degraded":
+        return "性能の実測で劣化を検知"
+    for key, what in (("buzz", "Hacker Newsの「劣化した」声"), ("gh", "GitHubの「劣化した」報告"),
+                      ("x", "Xの「劣化した」投稿")):
+        b = c.get(key) or {}
+        if b.get("level") == "high":
+            return f"{what}がふだんの{b['ratio']}倍（24時間で{b['day']}件）"
+    if c["overall"] == "gray":
+        return "一部の情報を取れなかった"
+    return "いつもどおり"
+
+
+def now_html(cur, roles):
+    """スマホでも一目で分かる「今の様子」。3社の色と一言、担当の交代があればそれも"""
+    rows = []
+    for c in cur.values():
+        color, label = LIGHT[c["overall"]]
+        rows.append(f'<div class="row"><span class="big" style="background:{color}"></span><div>'
+                    f'<div><span class="nm">{html.escape(c["name"])}</span>　'
+                    f'<span class="st" style="color:{color}">{label}</span></div>'
+                    f'<div class="why">{html.escape(why_line(c))}</div></div></div>')
+    bad = [r for r in roles if r["verdict"] in ("review", "swap")]
+    if bad:
+        foot = "担当：" + "、".join(
+            f'{html.escape(r["name"])}は{VERDICT_JA[r["verdict"]][1]}'
+            + (f'（{html.escape(r["backup_name"])}へ）' if r.get("backup_name") else "") for r in bad[:3])
+        foot += f"　ほか{len(bad) - 3}件" if len(bad) > 3 else ""
+    else:
+        foot = "担当：すべて今のままでよい"
+    return f'<section class="now">{"".join(rows)}<p class="foot">{foot}</p></section>'
 
 
 VERDICT_JA = {"ok": ("#2e9e5b", "適任"), "watch": ("#e0a400", "注意（様子見）"),
@@ -549,14 +604,17 @@ def roles_html(roles):
         sug = "" if r.get("suggested") == r["assigned"] else \
             f'<br><span class="sub">提案：{html.escape(r["suggested_name"])} {r["suggested_fit"]}</span>'
         rows.append(f"<tr><td><b>{html.escape(r['name'])}</b><br><span class=sub>{html.escape(r['job'])}</span></td>"
-                    f"<td>{html.escape(r['assigned_name'])} {r['fit']}{sug}</td>"
-                    f'<td><span class="dot" style="display:inline-block;background:{lc}"></span> {CONDITION_JA[r["light"]]}</td>'
-                    f'<td class="v" style="color:{vc}">{vl}{why}</td>'
-                    f"<td>{alt}</td></tr>")
-    return ('<section class="roles"><h2>役割ごとの担当AIと調子</h2><table>'
+                    f"<td data-l='担当（向き）'>{html.escape(r['assigned_name'])} {r['fit']}{sug}</td>"
+                    f'<td data-l="担当の調子"><span class="dot" style="display:inline-block;background:{lc}"></span> {CONDITION_JA[r["light"]]}</td>'
+                    f'<td data-l="判定" class="v" style="color:{vc}">{vl}{why}</td>'
+                    f"<td data-l='交代するなら'>{alt}</td></tr>")
+    bad = sum(1 for r in roles if r["verdict"] in ("review", "swap"))
+    peek = f"見直し・交代 {bad}件" if bad else "すべて適任"
+    return ('<details class="roles fold"><summary><span class="h">役割ごとの担当AIと調子</span>'
+            f'<span class="peek">{peek}</span></summary><table class="st">'
             "<tr><th>役割</th><th>担当（向き）</th><th>担当の調子</th><th>判定</th><th>交代するなら</th></tr>"
             + "".join(rows) + "</table><p class=sub>向き：◎向いている ○使える △不向き寄り（提案）。"
-            "担当は config.json の roles で変えられます。</p></section>")
+            "担当は config.json の roles で変えられます。</p></details>")
 
 
 MEASURED_JA = {"degraded": "劣化を検知", "normal": "平常（Nominal）",

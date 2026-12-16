@@ -350,7 +350,8 @@ def render(am, esc):
         if a["worst"] and a["worst"] != "ok":
             cond += f"<br><span class='sub'>{WORST_JA.get(a['worst'], '')}</span>"
         roles = "・".join(esc(r) for r in a["roles"]) or "<span class='sub'>なし</span>"
-        rows.append(f"<tr><td><b>{esc(a['label'])}</b></td><td>{ms}</td><td>{roles}</td><td>{cond}</td></tr>")
+        rows.append(f"<tr><td data-l='AI'><b>{esc(a['label'])}</b></td><td data-l='今のモデル'>{ms}</td>"
+                    f"<td data-l='担当している役'>{roles}</td><td data-l='調子'>{cond}</td></tr>")
 
     t, p, e = am["table"], am["proposals"], am["exbrain"]
     def badge(light, text):
@@ -369,10 +370,10 @@ def render(am, esc):
         result = {"success": "成功", "failure": "失敗", "cancelled": "中止"}.get(e.get("last_result"), e.get("last_result") or "—")
         ex_detail = f"最後の片付け：{_jst(e.get('last_run'))} {result}　／　最後にそろった：{_jst(e.get('last_tidy'))}"
     return f"""
-<section class="roles aimap">
-  <h2>AI地図</h2>
-  <table><tr><th>AI</th><th>今のモデル（変わった日）</th><th>担当している役</th><th>調子</th></tr>{''.join(rows)}</table>
+<details class="roles aimap fold">
+  <summary><span class="h">AI地図</span><span class="peek">担当表 {badge(t["light"], "")}　Exbrain {badge(e["light"], "")}</span></summary>
+  <table class="st"><tr><th>AI</th><th>今のモデル（変わった日）</th><th>担当している役</th><th>調子</th></tr>{''.join(rows)}</table>
   <p>担当表：{table_line}</p>
   <p>入れ替え：{esc(prop)}</p>
   <p>Exbrain：{badge(e['light'], e['why'])}<br><span class="sub">{esc(ex_detail)}</span></p>
-</section>"""
+</details>"""

@@ -181,7 +181,10 @@ assert any("Gemini：『劣化した』系の書き込みがふだんの量に�
 assert any("Codex：Xの『劣化した』系の投稿がふだんの量に戻った" in m for m in sent)
 assert any(m.startswith("✅ 司令塔・実装") and "調子が戻った" in m for m in sent)
 page = (work / "docs" / "index.html").read_text(encoding="utf-8")
-assert page.count('class="card"') == 3 and "役割ごとの担当AIと調子" in page
+assert page.count('class="card fold"') == 3 and "役割ごとの担当AIと調子" in page
+assert page.count('<div class="row">') == 3 and '<section class="now">' in page   # 一番上に3社の要約
+assert page.index('class="now"') < page.index("AI地図") < page.index('class="card fold"')
+assert "いつもどおり" in page or "公式に障害" in page
 assert "（X・日本語含む）" in page
 assert any("Gemini：GitHubの『劣化した』系の不具合報告がふだんの量に戻った" in m for m in sent)
 assert "不具合報告（GitHub・openai/codex）" in page and "報告を見る" in page
