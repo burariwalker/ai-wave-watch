@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T05:55:25.618783+00:00",
+ "updated": "2026-12-17T02:01:56.456504+00:00",
  "products": {
   "claude_code": {
    "name": "Claude Code",
@@ -16,9 +16,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 37,
-    "avg": 21.0,
-    "ratio": 1.76,
+    "day": 13,
+    "avg": 17.6,
+    "ratio": 0.74,
     "level": "normal"
    },
    "measured": {
@@ -31,9 +31,9 @@
     "enabled": true,
     "ok": true,
     "repo": "anthropics/claude-code",
-    "day": 3,
-    "avg": 4.1,
-    "ratio": 0.72,
+    "day": 7,
+    "avg": 3.9,
+    "ratio": 1.81,
     "level": "normal",
     "url": "https://github.com/anthropics/claude-code/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29"
    },
@@ -49,30 +49,15 @@
    "official": {
     "ok": true,
     "ongoing": [],
-    "recent": [
-     {
-      "id": "https://status.openai.com//incidents/01M9VJT5YX934SDTK57YZT3N62",
-      "title": "Elevated error rates across ChatGPT, Codex",
-      "link": "https://status.openai.com//incidents/01M9VJT5YX934SDTK57YZT3N62",
-      "date": "12/15 10:43",
-      "state": "resolved"
-     },
-     {
-      "id": "https://status.openai.com//incidents/01M9RNR3B60NGC52DM88NQ673R",
-      "title": "Elevated error rates in ChatGPT, Codex",
-      "link": "https://status.openai.com//incidents/01M9RNR3B60NGC52DM88NQ673R",
-      "date": "12/15 02:27",
-      "state": "resolved"
-     }
-    ],
+    "recent": [],
     "week_count": 4
    },
    "buzz": {
     "ok": true,
-    "day": 92,
-    "avg": 45.1,
-    "ratio": 2.04,
-    "level": "high"
+    "day": 31,
+    "avg": 39.1,
+    "ratio": 0.79,
+    "level": "normal"
    },
    "measured": {
     "enabled": false
@@ -85,12 +70,12 @@
     "ok": true,
     "repo": "openai/codex",
     "day": 0,
-    "avg": 0.4,
+    "avg": 0.1,
     "ratio": 0.0,
     "level": "normal",
     "url": "https://github.com/openai/codex/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29"
    },
-   "overall": "yellow"
+   "overall": "green"
   },
   "gemini": {
    "name": "Gemini",
@@ -108,10 +93,10 @@
    },
    "buzz": {
     "ok": true,
-    "day": 10,
-    "avg": 4.6,
-    "ratio": 2.19,
-    "level": "high"
+    "day": 2,
+    "avg": 5.0,
+    "ratio": 0.4,
+    "level": "normal"
    },
    "measured": {
     "enabled": false
@@ -129,7 +114,7 @@
     "level": "normal",
     "url": "https://github.com/google-gemini/gemini-cli/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29"
    },
-   "overall": "yellow"
+   "overall": "green"
   }
  },
  "roles": [
@@ -154,11 +139,11 @@
    "assigned": "codex",
    "assigned_name": "Codex",
    "fit": "◎",
-   "light": "yellow",
-   "verdict": "watch",
-   "why": "不満の声が急増",
-   "backup": "claude_code",
-   "backup_name": "Claude Code",
+   "light": "green",
+   "verdict": "ok",
+   "why": "平常",
+   "backup": null,
+   "backup_name": null,
    "suggested": "claude_code",
    "suggested_name": "Claude Code",
    "suggested_fit": "◎"
@@ -184,11 +169,11 @@
    "assigned": "gemini",
    "assigned_name": "Gemini",
    "fit": "◎",
-   "light": "yellow",
-   "verdict": "watch",
-   "why": "不満の声が急増",
-   "backup": "claude_code",
-   "backup_name": "Claude Code",
+   "light": "green",
+   "verdict": "ok",
+   "why": "平常",
+   "backup": null,
+   "backup_name": null,
    "suggested": "gemini",
    "suggested_name": "Gemini",
    "suggested_fit": "◎"
@@ -199,11 +184,11 @@
    "assigned": "codex",
    "assigned_name": "Codex",
    "fit": "◎",
-   "light": "yellow",
-   "verdict": "watch",
-   "why": "不満の声が急増",
-   "backup": "claude_code",
-   "backup_name": "Claude Code",
+   "light": "green",
+   "verdict": "ok",
+   "why": "平常",
+   "backup": null,
+   "backup_name": null,
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -214,11 +199,11 @@
    "assigned": "codex",
    "assigned_name": "Codex",
    "fit": "◎",
-   "light": "yellow",
-   "verdict": "watch",
-   "why": "不満の声が急増",
-   "backup": "claude_code",
-   "backup_name": "Claude Code",
+   "light": "green",
+   "verdict": "ok",
+   "why": "平常",
+   "backup": null,
+   "backup_name": null,
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -229,11 +214,11 @@
    "assigned": "gemini",
    "assigned_name": "Gemini",
    "fit": "◎",
-   "light": "yellow",
-   "verdict": "watch",
-   "why": "不満の声が急増",
-   "backup": "claude_code",
-   "backup_name": "Claude Code",
+   "light": "green",
+   "verdict": "ok",
+   "why": "平常",
+   "backup": null,
+   "backup_name": null,
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -281,7 +266,7 @@
    {
     "key": "codex",
     "label": "ChatGPT / Codex",
-    "overall": "yellow",
+    "overall": "green",
     "models": [
      {
       "family": "default",
@@ -309,12 +294,12 @@
      "記録係",
      "ブラウザ"
     ],
-    "worst": "watch"
+    "worst": "ok"
    },
    {
     "key": "gemini",
     "label": "Gemini",
-    "overall": "yellow",
+    "overall": "green",
     "models": [
      {
       "family": "hydrogen",
@@ -340,7 +325,7 @@
      "調べもの",
      "見守り"
     ],
-    "worst": "watch"
+    "worst": "ok"
    }
   ],
   "table": {
@@ -354,12 +339,12 @@
    "suggest": []
   },
   "exbrain": {
-   "light": "red",
-   "why": "36時間以上、片付けが成功していない",
+   "light": "green",
+   "why": "片付けは成功",
    "mode": "cloud",
-   "last_run": "2026-12-14T03:29:29Z",
+   "last_run": "2026-12-16T21:57:13Z",
    "last_result": "success",
-   "last_tidy": "2026-12-14T03:29:29Z",
+   "last_tidy": "2026-12-16T21:57:13Z",
    "last_update": null
   }
  }
