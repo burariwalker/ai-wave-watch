@@ -15,9 +15,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 13,
-    "avg": 17.6,
-    "ratio": 0.74,
+    "day": 34,
+    "avg": 20.7,
+    "ratio": 1.64,
     "level": "normal"
    },
    "measured": {
@@ -30,9 +30,9 @@
     "enabled": true,
     "ok": true,
     "repo": "anthropics/claude-code",
-    "day": 7,
-    "avg": 3.9,
-    "ratio": 1.81,
+    "day": 2,
+    "avg": 2.9,
+    "ratio": 0.7,
     "level": "normal",
     "url": "https://github.com/anthropics/claude-code/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29"
    },
@@ -49,13 +49,13 @@
     "ok": true,
     "ongoing": [],
     "recent": [],
-    "week_count": 4
+    "week_count": 3
    },
    "buzz": {
     "ok": true,
-    "day": 31,
-    "avg": 39.1,
-    "ratio": 0.79,
+    "day": 72,
+    "avg": 45.1,
+    "ratio": 1.59,
     "level": "normal"
    },
    "measured": {
@@ -68,9 +68,9 @@
     "enabled": true,
     "ok": true,
     "repo": "openai/codex",
-    "day": 0,
-    "avg": 0.1,
-    "ratio": 0.0,
+    "day": 2,
+    "avg": 0.4,
+    "ratio": 4.67,
     "level": "normal",
     "url": "https://github.com/openai/codex/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29"
    },
@@ -92,9 +92,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 2,
+    "day": 9,
     "avg": 5.0,
-    "ratio": 0.4,
+    "ratio": 1.8,
     "level": "normal"
    },
    "measured": {
@@ -331,6 +331,12 @@
    "claude_code": 0.74,
    "codex": 0.79,
    "gemini": 0.4
+  },
+  {
+   "t": "2026-12-18T01:12:58.703475+00:00",
+   "claude_code": 1.64,
+   "codex": 1.59,
+   "gemini": 1.8
   }
  ],
  "aimap": {
@@ -415,7 +421,7 @@
     "source": "https://ai.google.dev/gemini-api/docs/models?hl=en"
    }
   },
-  "models_checked": "2026-12-17T02:01:56.456504+00:00",
+  "models_checked": "2026-12-18T01:12:58.703475+00:00",
   "exbrain": {
    "light": "green",
    "why": "片付けは成功"
