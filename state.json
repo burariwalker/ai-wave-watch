@@ -23,9 +23,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 18,
-    "avg": 16.1,
-    "ratio": 1.12,
+    "day": 27,
+    "avg": 18.4,
+    "ratio": 1.47,
     "level": "normal"
    },
    "measured": {
@@ -38,9 +38,9 @@
     "enabled": true,
     "ok": true,
     "repo": "anthropics/claude-code",
-    "day": 0,
-    "avg": 2.7,
-    "ratio": 0.0,
+    "day": 5,
+    "avg": 3.1,
+    "ratio": 1.59,
     "level": "normal",
     "url": "https://github.com/anthropics/claude-code/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29"
    },
@@ -69,9 +69,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 50,
-    "avg": 38.3,
-    "ratio": 1.31,
+    "day": 47,
+    "avg": 43.4,
+    "ratio": 1.08,
     "level": "normal"
    },
    "measured": {
@@ -85,8 +85,8 @@
     "ok": true,
     "repo": "openai/codex",
     "day": 1,
-    "avg": 0.6,
-    "ratio": 1.75,
+    "avg": 0.7,
+    "ratio": 1.4,
     "level": "normal",
     "url": "https://github.com/openai/codex/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29"
    },
@@ -108,9 +108,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 7,
-    "avg": 5.4,
-    "ratio": 1.29,
+    "day": 8,
+    "avg": 6.4,
+    "ratio": 1.24,
     "level": "normal"
    },
    "measured": {
@@ -359,6 +359,12 @@
    "claude_code": 1.12,
    "codex": 1.31,
    "gemini": 1.29
+  },
+  {
+   "t": "2026-12-20T00:27:57.468780+00:00",
+   "claude_code": 1.47,
+   "codex": 1.08,
+   "gemini": 1.24
   }
  ],
  "aimap": {
@@ -443,7 +449,7 @@
     "source": "https://ai.google.dev/gemini-api/docs/models?hl=en"
    }
   },
-  "models_checked": "2026-12-19T01:00:20.095699+00:00",
+  "models_checked": "2026-12-20T00:27:57.468780+00:00",
   "exbrain": {
    "light": "green",
    "why": "片付けは成功"
