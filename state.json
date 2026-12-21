@@ -10,22 +10,14 @@
    "official": {
     "ok": true,
     "ongoing": [],
-    "recent": [
-     {
-      "id": "https://status.claude.com/incidents/2bh29nlrjdcv",
-      "title": "Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2",
-      "link": "https://status.claude.com/incidents/2bh29nlrjdcv",
-      "date": "12/19 00:59",
-      "state": "resolved"
-     }
-    ],
+    "recent": [],
     "week_count": 1
    },
    "buzz": {
     "ok": true,
-    "day": 27,
-    "avg": 18.4,
-    "ratio": 1.47,
+    "day": 25,
+    "avg": 18.6,
+    "ratio": 1.35,
     "level": "normal"
    },
    "measured": {
@@ -38,9 +30,9 @@
     "enabled": true,
     "ok": true,
     "repo": "anthropics/claude-code",
-    "day": 5,
-    "avg": 3.1,
-    "ratio": 1.59,
+    "day": 7,
+    "avg": 3.7,
+    "ratio": 1.88,
     "level": "normal",
     "url": "https://github.com/anthropics/claude-code/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29"
    },
@@ -56,22 +48,14 @@
    "official": {
     "ok": true,
     "ongoing": [],
-    "recent": [
-     {
-      "id": "https://status.openai.com//incidents/01MA5BNV2RZZF6BR4WXDGV5ECD",
-      "title": "Issues with Codex reviews, ChatGPT Automations, and API webhooks",
-      "link": "https://status.openai.com//incidents/01MA5BNV2RZZF6BR4WXDGV5ECD",
-      "date": "12/19 05:47",
-      "state": "resolved"
-     }
-    ],
+    "recent": [],
     "week_count": 3
    },
    "buzz": {
     "ok": true,
-    "day": 47,
-    "avg": 43.4,
-    "ratio": 1.08,
+    "day": 49,
+    "avg": 39.4,
+    "ratio": 1.24,
     "level": "normal"
    },
    "measured": {
@@ -84,9 +68,9 @@
     "enabled": true,
     "ok": true,
     "repo": "openai/codex",
-    "day": 1,
+    "day": 0,
     "avg": 0.7,
-    "ratio": 1.4,
+    "ratio": 0.0,
     "level": "normal",
     "url": "https://github.com/openai/codex/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29"
    },
@@ -108,9 +92,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 8,
-    "avg": 6.4,
-    "ratio": 1.24,
+    "day": 5,
+    "avg": 5.6,
+    "ratio": 0.9,
     "level": "normal"
    },
    "measured": {
@@ -365,6 +349,12 @@
    "claude_code": 1.47,
    "codex": 1.08,
    "gemini": 1.24
+  },
+  {
+   "t": "2026-12-21T00:54:42.205821+00:00",
+   "claude_code": 1.35,
+   "codex": 1.24,
+   "gemini": 0.9
   }
  ],
  "aimap": {
@@ -449,7 +439,7 @@
     "source": "https://ai.google.dev/gemini-api/docs/models?hl=en"
    }
   },
-  "models_checked": "2026-12-20T00:27:57.468780+00:00",
+  "models_checked": "2026-12-21T00:54:42.205821+00:00",
   "exbrain": {
    "light": "green",
    "why": "片付けは成功"
