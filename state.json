@@ -15,10 +15,10 @@
    },
    "buzz": {
     "ok": true,
-    "day": 25,
-    "avg": 18.6,
-    "ratio": 1.35,
-    "level": "normal"
+    "day": 57,
+    "avg": 25.9,
+    "ratio": 2.2,
+    "level": "high"
    },
    "measured": {
     "enabled": false
@@ -30,13 +30,13 @@
     "enabled": true,
     "ok": true,
     "repo": "anthropics/claude-code",
-    "day": 7,
-    "avg": 3.7,
-    "ratio": 1.88,
+    "day": 0,
+    "avg": 3.0,
+    "ratio": 0.0,
     "level": "normal",
     "url": "https://github.com/anthropics/claude-code/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29"
    },
-   "overall": "green"
+   "overall": "yellow"
   },
   "codex": {
    "name": "Codex",
@@ -49,13 +49,13 @@
     "ok": true,
     "ongoing": [],
     "recent": [],
-    "week_count": 3
+    "week_count": 1
    },
    "buzz": {
     "ok": true,
-    "day": 49,
-    "avg": 39.4,
-    "ratio": 1.24,
+    "day": 48,
+    "avg": 50.1,
+    "ratio": 0.96,
     "level": "normal"
    },
    "measured": {
@@ -68,9 +68,9 @@
     "enabled": true,
     "ok": true,
     "repo": "openai/codex",
-    "day": 0,
-    "avg": 0.7,
-    "ratio": 0.0,
+    "day": 2,
+    "avg": 1.0,
+    "ratio": 2.0,
     "level": "normal",
     "url": "https://github.com/openai/codex/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29"
    },
@@ -92,9 +92,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 5,
-    "avg": 5.6,
-    "ratio": 0.9,
+    "day": 9,
+    "avg": 6.9,
+    "ratio": 1.31,
     "level": "normal"
    },
    "measured": {
@@ -123,11 +123,11 @@
    "assigned": "claude_code",
    "assigned_name": "Claude Code",
    "fit": "○",
-   "light": "green",
-   "verdict": "ok",
-   "why": "平常",
-   "backup": null,
-   "backup_name": null,
+   "light": "yellow",
+   "verdict": "watch",
+   "why": "不満の声が急増",
+   "backup": "gemini",
+   "backup_name": "Gemini",
    "suggested": "codex",
    "suggested_name": "Codex",
    "suggested_fit": "◎"
@@ -153,11 +153,11 @@
    "assigned": "claude_code",
    "assigned_name": "Claude Code",
    "fit": "◎",
-   "light": "green",
-   "verdict": "ok",
-   "why": "平常",
-   "backup": null,
-   "backup_name": null,
+   "light": "yellow",
+   "verdict": "watch",
+   "why": "不満の声が急増",
+   "backup": "gemini",
+   "backup_name": "Gemini",
    "suggested": "gemini",
    "suggested_name": "Gemini",
    "suggested_fit": "◎"
@@ -355,6 +355,12 @@
    "claude_code": 1.35,
    "codex": 1.24,
    "gemini": 0.9
+  },
+  {
+   "t": "2026-12-22T03:00:12.589674+00:00",
+   "claude_code": 2.2,
+   "codex": 0.96,
+   "gemini": 1.31
   }
  ],
  "aimap": {
@@ -370,15 +376,15 @@
      },
      {
       "family": "opus",
-      "name": "Opus 5.5",
-      "since": "2026-12-14",
-      "first": true
+      "name": "Opus 5.6",
+      "since": "2026-12-22",
+      "first": false
      },
      {
       "family": "sonnet",
-      "name": "Sonnet 5.5",
-      "since": "2026-12-14",
-      "first": true
+      "name": "Sonnet 5.6",
+      "since": "2026-12-22",
+      "first": false
      },
      {
       "family": "haiku",
@@ -439,7 +445,7 @@
     "source": "https://ai.google.dev/gemini-api/docs/models?hl=en"
    }
   },
-  "models_checked": "2026-12-21T00:54:42.205821+00:00",
+  "models_checked": "2026-12-22T03:00:12.589674+00:00",
   "exbrain": {
    "light": "green",
    "why": "片付けは成功"
