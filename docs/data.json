@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T02:10:10.080333+00:00",
+ "updated": "2026-12-26T02:01:47.925702+00:00",
  "products": {
   "claude_code": {
    "name": "Claude Code",
@@ -12,13 +12,13 @@
     "ok": true,
     "ongoing": [],
     "recent": [],
-    "week_count": 1
+    "week_count": 0
    },
    "buzz": {
     "ok": true,
-    "day": 26,
-    "avg": 24.1,
-    "ratio": 1.08,
+    "day": 27,
+    "avg": 18.9,
+    "ratio": 1.43,
     "level": "normal"
    },
    "measured": {
@@ -50,13 +50,13 @@
     "ok": true,
     "ongoing": [],
     "recent": [],
-    "week_count": 1
+    "week_count": 0
    },
    "buzz": {
     "ok": true,
-    "day": 54,
-    "avg": 40.9,
-    "ratio": 1.32,
+    "day": 48,
+    "avg": 44.9,
+    "ratio": 1.07,
     "level": "normal"
    },
    "measured": {
@@ -69,9 +69,9 @@
     "enabled": true,
     "ok": true,
     "repo": "openai/codex",
-    "day": 1,
-    "avg": 1.0,
-    "ratio": 1.0,
+    "day": 2,
+    "avg": 1.1,
+    "ratio": 1.75,
     "level": "normal",
     "url": "https://github.com/openai/codex/issues?q=is%3Aissue+sort%3Acreated-desc+in%3Atitle+%28degraded+OR+dumber+OR+nerfed+OR+worse+OR+lazy+OR+quality+OR+stupid+OR+dumb+OR+%22model+behavior%22%29"
    },
@@ -93,9 +93,9 @@
    },
    "buzz": {
     "ok": true,
-    "day": 4,
-    "avg": 6.7,
-    "ratio": 0.6,
+    "day": 3,
+    "avg": 5.1,
+    "ratio": 0.58,
     "level": "normal"
    },
    "measured": {
@@ -342,9 +342,9 @@
    "light": "green",
    "why": "片付けは成功",
    "mode": "cloud",
-   "last_run": "2026-12-24T19:42:17Z",
+   "last_run": "2026-12-25T19:28:48Z",
    "last_result": "success",
-   "last_tidy": "2026-12-24T19:42:17Z",
+   "last_tidy": "2026-12-25T19:28:48Z",
    "last_update": null
   }
  }
